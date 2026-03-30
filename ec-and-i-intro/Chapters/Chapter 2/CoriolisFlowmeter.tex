@@ -1,0 +1,82 @@
+\subsubsubsection{Principle}
+Works on  the principles of motion mechanics. The fluid in the pipe is passed into 2 tubes that cause oscillation at different rates. As the tubes oscillate it generates a (sine) voltage signal. IT can then be used to calculate/ infer mass flow rate, volume flow rate, density, temperature, \% solids and totaliser (measures fraction of total supply). It is used in water treatment industries, oil and gas, LNG, pharmaceutical industries as well as food and beverage industries
+
+\begin{equation}
+    \Dot{m} : \frac{Fc}{2 \times w \times x}
+\end{equation}
+
+\begin{itemize}
+    \item Fc : Coriolis Force
+    \item w : Angular velocity
+    \item X : Tube length
+    \item $\Dot{m}$ : Mass flow rate
+\end{itemize}
+
+\begin{table}[!h]
+\centering
+\caption{Coriolis flow meter general information}
+\resizebox{\linewidth}{!}{
+\begin{tabular}{p{5cm}p{5cm}p{5cm}} \toprule
+\textbf{Application}                                                                              & \textbf{Advantages}             & \textbf{Disadvantages}                    \\ \hline
+General   fluids: gases, water, air, fuel (hydrocarbons), super critical gases,   viscous fluids & High turndown                   & Maximum up to 12 inches size   available \\
+                                                                                                  & High accuracy of measurement    & Expensive                                 \\
+                                                                                                  & Mutliple var measurement        &                                           \\
+                                                                                                  & Reduce maintenance              &                                           \\ 
+                                                                                                  & Bi-directional flow measurement &                                          \\ \bottomrule
+\end{tabular}}
+\end{table}
+
+
+\subsubsubsection{Components}
+\begin{figure}
+    \centering
+    \begin{subfigure}{\linewidth}
+        \centering
+        \includegraphics[width=1\linewidth]{Figures/Chapter2/CoriolisFlowmeter_components1.png}
+        \caption{Larger components}
+    \end{subfigure}
+    \vspace*{5em}
+    \begin{subfigure}{\linewidth}
+        \hspace*{-9em}\includegraphics[width=1.46\linewidth]{Figures/Chapter2/CoriolisFlowmeter_components2.png}
+        \caption{}
+    \end{subfigure}
+    \caption{Individual components}
+    \label{fig:Chp2_CoriolisFlowmeterComponents}
+\end{figure}
+
+
+
+\subsubsubsection{Installation}
+Always check the PT rating. Check the coriolis meter specification document for guide when selecting coriolis meters. You can use \href{https://www.emersonflowsolutions.com/provingcalculator/}{online calculators} to estimate viable meters. Endress and Hauser also has a comprehensive flow meter selector. Check length/ dimension of transmitter as it is a long device.
+
+For coriolis meter sizing the following is required:
+\begin{itemize}
+    \item Meter size 
+    \item Minimum cut-off flow
+    \item Pressure drop @ max flow
+    \item Accuracy @ max flow
+    \item Accuracy @ min flow
+\end{itemize}
+
+
+
+\subsubsubsection{Recommended suppliers}
+
+\textbf{Internation suppliers}
+\begin{itemize}
+    \item Emerson (Micro Motion) :  Micro Motion ELIT product line. High accuracy components. 
+    \item Endress + Hauser : Proline Promass series. Uses HART protocol and has robust instruments. Used in chemical, pharma and food industries. 
+    \item Yokogawa : ROTAMASS Total insight series. Allows for advanced diagnostics. Best used in chemical and hygenic industries.
+    \item Siemens : SITRANS FC series. Has compact design with high speed signal processing. Used for liquids, gases in hygienic and industrial applications.
+    \item KROHNE : OPTIMASS Series. Good for multiphae (liquid+gas) flow as well as crypgenic and hazardous environment. 
+    \item ABB :  CoriolisMaster FCB series. Compact design. 
+\end{itemize}
+
+\textbf{South African suppliers}
+\begin{itemize}
+    \item Endress + Hauser SA
+    \item Allpronix (Yokagawa, ABB + general instrumentation)
+    \item Emerson Process Management SA
+    \item Yokogawa South Africa
+    \item MeasureControl, Instrotech, Comtest ( resellers of various flow technologies).
+\end{itemize}

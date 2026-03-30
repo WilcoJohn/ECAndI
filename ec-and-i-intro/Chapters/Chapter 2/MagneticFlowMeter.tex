@@ -1,0 +1,132 @@
+\subsubsubsection{Principle}
+The principle of a magnetic flow meter is that voltage is induced in a magnetic field when a magnetic material flow through. The magnetic field, illustrated by the lines in Figure~\ref{fig:Chp2_MagneticFlowmeter}, oscillates to cancel out noise. The flow is estimated \textit{via} 
+
+\begin{equation}
+    Q = \bar{v} \times D^{2} \times \frac{\pi}{4} = \frac{E \times D \times \pi}{K \times B \times 4}
+    \label{eq:magneti_flow_meter}
+\end{equation}
+
+\begin{itemize}
+    \item E : Induced voltage
+    \item K : Flow tube constant
+    \item B : Magnetic field strength
+    \item $\bar{v}$ : Mean flow velocity
+    \item D : Electrode spacing
+    \item Q : Volume flow
+\end{itemize}
+
+\begin{figure}[!h]
+    \centering
+    \begin{subfigure}{0.45\linewidth}
+        \centering
+        \includegraphics[height=7cm]{Figures//Chapter2/magnetic_flow_meter.png}
+        \caption{Coil mounting}
+        \label{fig:Chp2_MagneticFlowmeter_field}
+    \end{subfigure}%
+    \hspace{0.5cm}
+    \begin{subfigure}{0.5\linewidth}
+        \centering
+        \includegraphics[height=7cm]{Figures//Chapter2/magnetic_flowmeter_on.png}
+        \caption{Inductor with particle flow}
+        \label{fig:Chp2_MagneticFlowmeter_on}
+    \end{subfigure}
+        
+    \caption{Magnetic flow meter}
+    \label{fig:Chp2_MagneticFlowmeter}
+\end{figure}
+
+\subsubsubsection{Components}
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=0.5\linewidth]{Figures//Chapter2/MagneticFLowComponents.png}
+    \caption{Magnetic flow meter components}
+    \label{fig:Chp2_MagneticFlowmeterComponents}
+\end{figure}
+
+
+A magnetic flow meter typically consists of sensor, transmitter, sensing electrodes, coils, flange, SST pipe, lining, \textit{etc}. The material environment in which a magnetic flow meter functions can be limited to the material present on the lines/ equipment. Further information can be found in the technical-data-sheet-of-magnetic-flow-meter-material-selection type document.
+
+\begin{table}[!h]
+\centering
+\caption{Magnetic flow summary}
+\resizebox{\linewidth}{!}{
+\begin{tabular}{lll} \toprule
+\textbf{Application}          & \textbf{Advatages}                   & \textbf{Disadvantages}                         \\ \hline 
+Conductive liquid             & Non invasive installation            & Only applicable to conductive fluids           \\
+LNG project                   & No presssure loss                    & Full bore flow required                        \\
+Water treatment plant         & Low installation and maitenance cost & Not suitable at (extremely) high velocity flow \\
+Slurry devices                & Relativley robust                    & Expensive equipment                            \\
+Combustable fluid             & Large range of flow measurment       &                                                \\
+Corrise environments          & Bi-directional measurement           &                                                \\
+Clean liquids                 &                                      &                                                \\
+Dirty liquids                 &                                      &                                                \\
+Low or high viscosity liquids &                                      &                                                \\
+Reverse flow                  &                                      &                                                \\ 
+Pulsating flow                &                                      &                                                \\ \bottomrule
+\end{tabular}}
+\label{tab:Chp2_magneticflowsummary}
+\end{table}
+
+
+\begin{table}[!h]
+\centering
+\caption{Magnetic flow compatability}
+\begin{tabular}{lll} \toprule
+\textbf{Meter   body and tube} & \textbf{Liner} & \textbf{Electrode} \\ \hline
+SS 304/304L                    & PTFE           & SS 316/316L        \\
+SS 316/316L                    & ETFE           & Hast-Alloy C       \\
+Subject to PMS                 & PFA            & Tantalum           \\
+                               & Polyurethabe   & Titanium Monel     \\
+                               & Neoprene       & Platinum-Al        \\
+                               & Linatex rubber & Subject to PMS     \\
+                               & Ceramic        &                    \\
+                               & Teflon         &                    \\ 
+                               & Subject to PMS &                    \\ \bottomrule
+\end{tabular}
+\end{table}
+
+
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{Figures//Chapter2/magneticflowmeter_material_requisition.png}
+    \caption{Material requisition}
+    \label{fig:Chp2_magneticflowsrequisition}
+\end{figure}
+
+\subsubsubsection{Installation}
+
+Care needs to be taken  when installing a device. Need to ensure:
+
+\begin{itemize}
+    \item Device is not after any flow constrictions \textit{ie} valve, top of a pipe bend (flow is restricted), 
+    \item Device is not inline where flow is (unnecessarily) accelerated \textit{ie} pipe going down.
+    \item That device is in place where flow is normal and consistent. No bubbles or cavity needs to be formed.
+\end{itemize}
+
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=0.75\linewidth]{Figures//Chapter2/magneticFlowMeter_installation.png}
+    \caption{Magnetic flow mounting guide}
+    \label{fig:Chp2_magneticflowsInstallation}
+\end{figure}
+
+\subsubsubsection{Recommended suppliers}
+
+\textbf{Top international suppliers:}
+\begin{itemize}
+    \item Rosemount Emerson: Rosemount 8700 series with high performance liner materials.
+    \item Endress+Hauser(E+H):  Proline Promag series with HART communication.
+    \item Yokogawa: ADMAG series with easy maintenance
+    \item KROHNE Matshall:  OPTIFLUX and WATERFLUX with non-contacting designs and battery-powered options.
+    \item Siemens: SITRANS MAG series with advanced diagnostics and remote monitoring.
+    \item ABB: ProcessMaster + WaterMaster with  robust IP68 submersible versions.
+\end{itemize}
+
+\textbf{South African suppliers:}
+\begin{itemize}
+    \item Actum group ( distrbutor of siemens, Khrone, E+H)
+    \item Emersons 
+    \item Yokogawa
+    \item Flowmetrix (local manufacturer of flow meters)
+    \item Allpronix (local distrubutor for process instrumentation)
+\end{itemize}

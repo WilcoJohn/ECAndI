@@ -1,0 +1,40 @@
+Can use the \texttt{CASE} statement for state based design. This is further illustrated in the example shown in Figure~\ref{fig:Chp9_STStateChangeExample}. It is important to keep in mind path priority when states transition, such in the case of \texttt{State\_D} and \texttt{Trans\_DA+Trans\_DE}. In the case of the example the pathways are nested in an \texttt{IF} statement with the highest priority path evaluated first.
+
+\begin{figure}[htbp!]
+    \centering
+    \includegraphics[width=0.85\linewidth]{Figures/Chapter 9/StateChangeExample.png}
+    \caption{State change example}
+    \label{fig:Chp9_STStateChangeExample}
+\end{figure}
+
+\begin{nosplitpar}
+\begin{verbatim}
+CASE State OF
+    1:  Instructions;
+        IF Trans_AB THEN
+            State:= 2;
+        END_IF;
+    2:  Instructions;
+        IF Trans_BC THEN
+            State:= 3;
+        ELSIF Trans_DB THEN
+            State:= 4;
+        END_IF;
+    3:  Instructions;
+        IF Trans_CB THEN
+            State:= 2;
+        END_IF;
+    4: Instructions;
+        IF Trans_DA THEN
+            State:= 1;
+        ELSIF Trans_DE THEN
+            State:= 5;
+        END_IF;
+    5: Instructions;
+        IF Trans_EA THEN
+            State:= 1;
+        END_IF;
+END_CASE;
+\end{verbatim}
+\end{nosplitpar}
+

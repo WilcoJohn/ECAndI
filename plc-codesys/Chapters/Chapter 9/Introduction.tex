@@ -1,0 +1,45 @@
+
+Concepts in ST:
+\begin{itemize}
+    \item Comments: Always comment code.
+    \item Labels: More applicable in LD and FBD than ST. Never really used in ST.
+    \item Instructions: The heart and body of coding. Used to assign values and perform arithmetic calculations and estimations.
+    \item Keyboarding: Use \texttt{TAB} to properly indent coding for legibility.
+\end{itemize}
+
+\begin{verbatim}
+ IF %IX1.3 THEN (* … A conditional statement *)
+    (* and some instructions: *)
+    bVar := 1;
+    iVarA := iVarA + iVarB;
+    Result := SQRT (%MD14);
+END_IF; 
+\end{verbatim}
+
+Standard function in ST are:
+
+\begin{table}[htbp!]
+    \centering
+    \caption{Standard functions}
+    \includegraphics[width=0.9\linewidth]{Figures/Chapter 6/StandardSTFunctions.png}
+    \label{tab:Chp9_StandardFunctions}
+\end{table}
+
+There are standard operators that can be accessed in the program. The operator classifications are shown in the list below. 
+
+\begin{itemize}
+    \item Boolean operations and operations on bit strings
+    \item Arithmetic and logical operations on integers and/or floating‐point numbers
+    \item Numerical and alphanumeric comparisons
+    \item Type conversions
+    \item Operations on text strings
+\end{itemize}
+
+Many PLC manufactures provide their own functions in addition to basic ones. These operations can be: 
+
+\begin{itemize}
+    \item Program operations
+    \item Control operations
+    \item Data exchange operations
+    \item Application‐specific and equipment‐dependent instructions (communications, process control,\textit{etc}.)
+\end{itemize}

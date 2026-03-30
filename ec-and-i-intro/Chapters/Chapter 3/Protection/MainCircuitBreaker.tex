@@ -1,0 +1,20 @@
+Main circuit breaker is used to supply power and protect you control panels from power surges.
+
+Steps to choose the man CB and its cable:
+
+\begin{enumerate}
+    \item Check panel total current consumption (\textit{example} assume 25~A).
+    \item Measure the length between power distribution panel and electrical panel.
+    \item Check the power factor or assume a high power factor (\textit{example} 0.95).
+    \item Check your cable impedance per meter (\textit{example} 0.013~$\Omega$ per m for a 1.5 mm thick cable with a power factor of \textit{assumed} 0.95). This impedance  will change according to cable diameter and power factor.
+    \item Know you operation voltage.
+    \item Choose a cable diameter (with impedance).
+    \item Calculate voltage drop across the cable. If the voltage drop is $\leq$3~\% the the cable is suitable. If not, choose new cable.
+\end{enumerate}
+
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=0.4\linewidth]{Figures//Chapter3/input_cable_diamter.png}
+    \caption{Cable diameter}
+    \label{fig:Chp3_CableDiameter}
+\end{figure}

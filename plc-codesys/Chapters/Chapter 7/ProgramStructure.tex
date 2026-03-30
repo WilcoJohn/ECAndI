@@ -1,0 +1,44 @@
+
+
+The LD has 2 power rails on the left and right of it. The rail on the left is always \texttt{TRUE} with a voltage of $\approx$+24~V. The rail on the right has no defined logic.  The principle of LD is
+\begin{itemize}
+    \item If a \textit{conditions}, or a combination, of conditions is satisfied then one or more \textit{actions}will be performed.
+\end{itemize}
+A set of conditions and actions are considered a \textit{rung} or \textit{network}. An example of LD is shown in Figure~\ref{fig:Chp7_LDStructure}.
+
+\begin{figure}[htbp!]
+    \centering
+    \includegraphics[width=0.65\linewidth]{Figures/Chapter 7/LD_strucure.png}
+    \caption{Structure in a LD}
+    \label{fig:Chp7_LDStructure}
+\end{figure}
+
+\subsubsection{Contacts and conditions}
+There are a couple of standard contact types. Normally open (NO) is usually open, only allowing a current/ value to flow through if it is \texttt{TRUE}. Normally closed (NC) is usually closed, stopping current flow if it is \texttt{TRUE}. This is shown in Figure~\ref{fig:Chp7_NONCSymbols}.
+
+\begin{figure}[htbp!]
+    \centering
+    \includegraphics[width=0.65\linewidth]{Figures/Chapter 7/NONC_contactsymbols.png}
+    \caption{Stabdard contact symbols}
+    \label{fig:Chp7_NONCSymbols}
+\end{figure}
+
+\subsubsection{Coils and actions}
+An \textit{action}, or \textit{instruction}, can be various things. It can be arithmetic calculations and manipulations or executing on actions.This last event comes in under the group of Boolean instructions, and the graphic symbol that is used for this is called a \textit{coil}.The job of a coil is to transfer the result (the Boolean state) from a condition on the left side of the coil to the Boolean variable or address that is associated with the \textit{coil}.
+
+\begin{figure}[htbp!]
+    \centering
+    \includegraphics[width=0.5\linewidth]{Figures/Chapter 7/CoilsSymbols.png}
+    \caption{Standard coil symbols}
+    \label{fig:Chp7_CoilSymbols}
+\end{figure}
+
+
+\subsubsection{Standard symbols}
+\begin{table}[htb!]
+    \centering
+    \caption{Standard symbols used in LD}
+    \includegraphics[width=\linewidth]{Figures/Chapter 7/SymbolsUsedInLD.png}
+    \label{tab:Chp7_LDStandarSymbols}
+\end{table}
+

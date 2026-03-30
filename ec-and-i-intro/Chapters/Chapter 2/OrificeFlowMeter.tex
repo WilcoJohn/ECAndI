@@ -1,0 +1,84 @@
+\subsubsubsection{Principle}
+Estimates flow of fluid through pressure difference. By measuring the difference of fluid pressure between upstream and downstream pressure the volumetric flow rate of the fluid can be measured using
+
+\begin{equation}
+    Q = C A_2 \sqrt{\frac{2(P_1 - P_2)}{\rho}}    
+\end{equation}
+
+and
+
+\begin{equation}
+    \Dot{m} = \rho Q = C A_2 \sqrt{2 \rho (P_1 - P_2)}
+    (check \ this \ equation**)
+\end{equation}
+\begin{itemize}
+    \item Q : Volumetric flow - $\frac{m^3}{sec}$
+    \item C : Orifice flow coefficient - \_
+    \item A$_2$ : Cross section area of orifice - m$^2$.
+    \item P$_1$ : Upstream pressure - Pa
+    \item P$_2$ : Downstream pressure - Pa
+    \item $\rho$ : Density of fluid - $\frac{kg}{m^3}$
+    \item $\Dot{m}$ : Mass flow - $\frac{kg}{sec}$ 
+\end{itemize}
+
+
+\begin{table}[!h]
+\caption{Orifice flow meter}
+\centering
+\resizebox{\linewidth}{!}{
+\begin{tabular}{p{6cm}p{6cm}p{6cm}} \toprule
+\textbf{Application} & \textbf{Advantages} & \textbf{Disadvantages} \\ \hline 
+Application   in: Natural gas, water treatment, oil filtration, petrochemical facilities & Incredibly cheap compared to   other flow meters & Less accurate than other flow   meters \\
+ & Can be installed vertical,   horizontal or inclined & High pressure drop \\
+ & Compact equipment & Straight run required \\
+ & Wide range of sizes & Orifice plate can easily   corrode over time, resulting in errors, thus it requires more maintenance   checks \\
+ &  & Can easily get clogged \\ \bottomrule
+\end{tabular}}
+\end{table}
+
+\subsubsubsection{Components}
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=1\linewidth]{Figures/Chapter2/OrificeFlowMeter_types.png}
+    \caption{Types of orifice flow meters}
+    \label{fig:Chp2_OrificeFLowMeterTypes}
+\end{figure}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{Figures/Chapter2/OrificeFlowMeter_Assembly.png}
+    \caption{Orifice flow meter assembly}
+    \label{fig:Chp2_OrificeFLowMeterAssembly}
+\end{figure}
+
+
+\begin{figure}
+    \centering
+    \hspace*{-6em}\includegraphics[width=1.3\linewidth]{Figures/Chapter2/OrificeFlowMeter_PlateType.png}
+    \caption{Types of orifice plates}
+    \label{fig:Chp2_OrificeFLowMeterPlateType}
+\end{figure}
+
+\begin{itemize}
+    \item Square edge orifice plate: General applications with clean fluids/ gases/ liquids.
+    \item Eccentric orifice plate: Measurement of two phase flow, dirty and particle laden media. Also good for small pipe diameters (better than eccentric orifice plate).
+    \item Quarter circle and conical entrance orifice plate: Good for liquids with low Reynolds number.
+    \item Segmented orifice plate: For measurement of two-phase, dirty particle-lade flow.
+\end{itemize}
+
+\subsubsubsection{Installation}
+Read through \texttt{OrificeConditioning.pdf} document. Orifice plates need to be installed certain distances upstream and downstream of flow disturbances/ changes. Read \texttt{ISO\_5167\_2\_2003\_Orifice-plates.pdf} for further orifice placement in pipes. 
+
+
+\subsubsubsection{Recommended suppliers}
+
+\textbf{International suppliers available in South Africa}
+\begin{itemize}
+    \item WIKA : Has a branch in Kempton Park.
+    \item Emerson (Rosemount) : Rosemount 3051SFP, 3051CFP, and 1195 Integral Orifice. Has a compact design.  
+    \item SIEMENS :  Orifice plates + SITRANS P DP transmitters. Power plants, utilities, chemical. Complete DP systems with remote seals.
+    \item ABB : Orifice plate flow elements + 266 series DP transmitters. SIL certified.
+    \item E+H : Turnkey solution with impulse line monitoring.
+    \item Foxboro (by Schneider Electric) :  Orifice flow elements + I/A Series DP transmitters. Petroleum industry with industrial flow.
+    \item McCrometer : V-Cone meters. Water treatemnt and petroleum industry.
+\end{itemize}

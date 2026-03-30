@@ -1,0 +1,34 @@
+\section{Digital signals and digital IO's}
+\subsection{Test problems}
+\QA{Discuss the differences between analogue, discrete, digital, and binary signals.}{\begin{itemize}
+    \item Analogue : Continuous signal from sensors.
+    \item Discrete : Sampling of analogue signal. Consists of point with sampling interval.
+    \item Digital : Resulting signal from converting analogue output to digital format. The discrete data point sampled is held at a specific point, looking like blocks. 
+    \item Binary : Binary signal, on/off, HIGH/ LOW. 
+\end{itemize}}
+
+\QA{What is a transducer?}{Converts energy from one form to another. Generally from mechanical/ physical property to electrical signal.}
+
+\QA{What is the difference between a detector and a sensor (in the PLC context)? Name some typical applications of sensors.}{Sensor gives continuous signal. Detector has 2 states, on or off, only given a specific signal when the a physical quantity threshold is passed.}
+
+\QA{What is the practical difference between inductive and capacitive sensors?}{Inductive sensors can detect metal / items containing iron. Capacitive sensors can detect items and is not limited to iron.}
+
+\QA{What is the difference between photocells of the transmitting and the reflecting types?}{For a transmitter type the sender and receiver are 2 distinct components. For the reflecting type the sender and receiver are assembled onto the same device.}
+
+\QA{Discuss how an incremental encoder can be designed if the encoder is to have a resolution of better than 1°.}{To get better counts per degree you would need to have more than 360 counts on the existing disk/ gear. You would need more slits (with some being transparent and other not)}
+
+\QA{Discuss how an absolute encoder can be designed if the encoder is to have a resolution of better than 1°. How many holes must the rotating disk have in that case?}{}
+
+\QA{What is a tachometer?}{Variant of encoder, is used to measure the speed of a rotating axis.}
+
+\QA{What is a solenoid? Name three types of equipment where solenoids are used.}{A solenoid is a couled wire with a bovable magnetic core inside it. They are used in actuators, transistors and and relays. Further examples are locks, car starters and valve control}
+
+\QA{What is required in order to connect a two‐wire sensor to an input module?}{Power supply as he sensor needs to be part of a closed circuit at all time.}
+
+\QA{What is a source‐connected PLC input? What type of output must the sensors have in order to connect them to a source‐connected input?}{\textit{Source-connected} means the current flow goes from PLC to sensor in this instance. Sink connected means the current flow goes from the sensor to the PLC.}
+
+\QA{Draw a sketch that shows how a three‐wire sensor (PNP type) can be connected to a discrete input.}{Maybe later.}
+
+\QA{Draw a sketch that shows how a 220 V light bulb can be connected to a relay output.}{Maybe later.}
+
+\QA{What properties can discrete inputs have?}{On/ off signal with different electrical (voltage, current, speed) requirements.} 

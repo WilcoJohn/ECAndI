@@ -1,0 +1,193 @@
+\section{Functions}
+Pogram organisation unit(POU) is a structural (and well‐defined) part of the program application. As the name implies, a POU is a structural (and well‐defined) part of the program application. As a program developer, you will have an application that minimally consists of one POU of the type Program. This program will in turn most likely contain (call) one or more functions (for calculation, conversion, comparison, etc.) and one or more FBs (as counters, time delays, \textit{etc}).
+
+\subsection{Standard functions}
+There are many predetermine functions in a program code
+
+\begin{table}[htbp!]
+    \centering
+    \caption{Standard functions}
+    \includegraphics[width=0.9\linewidth]{Figures/Chapter 6/StandardSTFunctions.png}
+    \label{tab:Chp6_StandardFunctions}
+\end{table}
+
+\begin{table}[htbp!]
+    \centering
+    \caption{Standard functions}
+    \includegraphics[width=0.9\linewidth]{Figures/Chapter 6/Standard Aritmatic Functions.png}
+    \label{tab:Chp6_StandardArithmaticFunctions}
+\end{table}
+
+You can convert data types by using 
+
+\begin{verbatim}
+    Out := datype1_TO_datatyp2(In);
+\end{verbatim}
+
+When converting from \texttt{REAL} to \texttt{INT}.
+
+\begin{verbatim}
+J  :=   REAL_TO_INT(7.5);      (* Result: J = 8 *)
+A  :=   REAL_TO_INT(7.4);      (* Result: A = 7 *)
+C  :=   REAL_TO_INT(-7.5);     (* Result: C = -8 *)
+K  :=   REAL_TO_STRING(35.27)  (* Result: K = ‘35.27’ *)
+\end{verbatim}
+
+ You can also use
+ \begin{itemize}
+     \item TRUNC converts from REAL to DINT.
+     \item TRUNC\_INT converts from REAL to INT.
+ \end{itemize}
+
+\begin{table}[htbp!]
+    \centering
+    \caption{Built in string functions}
+    \includegraphics[width=0.9\linewidth]{Figures/Chapter 6/strig_operations_1.png}
+    \label{tab:Chp6_StandardStringFunctions}
+\end{table}
+
+
+ \subsection{Defining new functions}
+ Defining a new function begins with a declaration where the function is assigned an identifier (given a name) and a data type. Following that, the input variables are declared. These are used for conversion of arguments when the function is called.
+ 
+\begin{nosplitpar}
+\begin{verbatim}
+(*** Defining the function: ***)
+FUNCTION My_func: INT               (*Declaration part*)
+  VAR_INPUT
+    Num : INT;
+  END_VAR
+                                    (*Implementation part*)
+IF Num < 0 THEN            
+  My_func = -Num;
+ELSE
+ My_func = Num;
+END_IF
+  
+END_FUNCTION 
+\end{verbatim}
+\end{nosplitpar}
+
+\subsection{Function blocks}
+In contrast to functions, function blocks(FBs) can have internal memory. This means that the result of a call to a FB can depend not only upon the arguments (input values) but also on the values of the FB’s own internal variables. In other words, repeated calls of a FB with identical arguments do not necessarily give the same output values. When a function is called from a POU, the function returns a response in the form of a return value (or an array of values). This is not what happens with a call of a FB. Instead, the result of running a FB is stored in its own output variable. FBs can thus have more than one output.
+
+Standard FB codes are:
+\begin{itemize}
+    \item \texttt{\textbf{R\_TRIG}}: All variables used need to be boolean. Colloquially known as "rising edge detection". Sets the output variable as true, for a time, after the input variable changes to true.  
+    \item \texttt{\textbf{F\_TRIG}}:All variables used need to be boolean. Known as "falling edge detection". Sets the output variable as true, for a time, after the input variable changes to false.
+    \item \texttt{\textbf{SR}} \& \texttt{\textbf{RS}}: A logical high signal on the Set input (Var1 = TRUE) causes output Q1 to be set TRUE. It then remains TRUE even though the signal on the Set input becomes FALSE. The output can only be FALSE again when it receives a TRUE value on the Reset input. The difference between SR and RS first becomes noticeable when both Set and Reset are TRUE:\begin{enumerate}[label=\roman*)]
+        \item SR is Set dominant. This means that Set has a higher priority than Reset and the output goes TRUE even if Reset is also TRUE.
+        \item RS is Reset dominant, which means that the output goes FALSE when Reset goes TRUE, whether or not Set is also TRUE.
+    \end{enumerate}
+    \item \textbf{TIME FUNCTIONS}: Variable names and purposes:
+    \begin{enumerate}[label=\roman*)]
+        \item \textbf{\texttt{IN}}: Input boolean value. When it changes state to true the timer will start. 
+        \item \textbf{\texttt{Q}}: Output signal. Changes to true depending on the time conditions.
+        \item \textbf{\texttt{PT}}: A predetermined \texttt{TIME} variable.
+        \item \textbf{\texttt{ET}}: A \texttt{TIME} value that documents the time elapsed since the timer has started.
+    \end{enumerate}
+    Available TIME FUNCTIONS
+    \begin{enumerate}[label=\roman*)]
+        \item \textbf{\texttt{TON}}: The output \texttt{Q} becomes true after \texttt{IN} is TRUE for a duration of \texttt{PT}.
+        \item \textbf{\texttt{TOF}}: The output \texttt{Q} becomes true, after \texttt{IN} is TRUE, and stays TRUE for a duration of \texttt{PT} after \texttt{Q} becomes TRUE. 
+        \item \textbf{\texttt{TP}}: The output \texttt{Q} becomes true, after \texttt{IN} is TRUE, and stays TRUE for only a duration of \texttt{PT}. 
+    \end{enumerate}
+    \newpage
+    \item \textbf{COUNTER FUNCTIONS}:
+    \begin{enumerate}[label=\roman*)]
+    \begin{nosplitpar}
+        \item\textbf{\texttt{CTU}} Counter up.\newline\includegraphics[width=0.85\linewidth]{Figures/Chapter 6/CountUp_Function.png}
+    \end{nosplitpar}
+
+    \item\textbf{\texttt{CTD}} Counter down.\newline\includegraphics[width=0.85\linewidth]{Figures/Chapter 6/CountDown_Function.png}
+
+    \item\textbf{\texttt{CTUD}} Counter up-down.\newline\begin{center}
+    \hspace*{-6em}\includegraphics[width=0.33\linewidth]{Figures/Chapter 6/CountUpDown.png}\end{center} 
+    Combines the same characteristics as the up and down counters.    
+    \end{enumerate}
+\end{itemize}
+
+Function blocks can be constructed through Structured Text (ST). 
+\begin{nosplitpar}
+    \begin{verbatim}
+FUNCTION_BLOCK Pump_Control
+  VAR_INPUT
+    In1, In2 : BOOL;
+  END_VAR
+...
+  VAR_OUTPUT
+    Out1, Out2 : BOOL;
+  END_VAR
+...  
+  VAR
+    Run_P1, Run_P2 : RS;
+    Two_min, Five_min : TON;
+  END_VAR
+END_FUNCTION_BLOCK
+    \end{verbatim}
+\end{nosplitpar}
+
+\begin{figure}[htbp!]
+    \centering
+    \includegraphics[width=0.85\linewidth]{Figures/Chapter 6/FunctionBlock_ST.png}
+    \caption{Function block derived from ST}
+    \label{fig:Chp6_FunctionBlockSt}
+\end{figure}
+
+There are also other non-standard functions that can be used and sourced from. In CodeSys you have access to the standard’s FBs by downloading the library standard. However,  you can get external libraries. A particular library worth installing is \href{https://store.codesys.com/en/oscat-basic.html}{OSCAT}. which is a heavy package with over 800 library modules. OSCAT is an acronym for \textbf{O}pen \textbf{S}ource \textbf{C}ommunity for \textbf{A}utomation \textbf{T}echnology and has support for many other development tools besides CODESYS. There is also \href{https://content.helpme-codesys.com/en/libs/Util/Current/index.html}{\textit{Util.lib}}.
+
+
+\begin{nosplitpar}
+    \begin{verbatim}
+FUNCTION_BLOCK PID
+VAR_INPUT
+  ACTUAL :REAL;         (* Actual value (PV ‐ process variable) *)
+  SET_POINT :REAL;      (* Desired value, set point *)
+  KP :REAL; (* Proportionality const. (P) *)
+  TN :REAL; (* Integral time (I) in sec *)
+  TV :REAL; (* Derivative time (D) in sec*)
+  Y_MANUAL :REAL; (* Y is set to this value as long as MANUAL=TRUE *)
+  Y_OFFSET :REAL; (* Offset for manipulated variable *)
+  Y_MIN :REAL; (* Minimum value for manipulated variable *)
+  Y_MAX :REAL; (* Maximum value for manipulated variable *)
+  MANUAL :BOOL; (* TRUE: manual: Y is not influenced by controller,
+  FALSE: controller determines Y *)
+  RESET :BOOL; (*Set Y output to Y_OFFSET and reset integral part *)
+END_VAR
+...
+VAR_OUTPUT
+  Y :REAL; (* Manipulating variable *)
+  LIMITS_ACTIVE :BOOL; (* TRUE if value exceed Y_MIN, Y_MAX *)
+  OVERFLOW :BOOL; (* Overflow in integral part *)
+END_VAR
+...
+VAR
+  CLOCK :TON;
+  I :INTEGRAL; (* Integral and Derivative are
+  FBs in Util.lib *)
+  D :DERIVATIVE;
+  TMDIFF :DWORD;
+  ERROR :REAL;
+  INIT :BOOL:=TRUE;
+  Y_ADDOFFSET :REAL;
+END_VAR
+END_FUNCTION
+    \end{verbatim}
+\end{nosplitpar}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.7\linewidth]{Figures/Chapter 6/PID_FunctionBlock.png}
+    \caption{PID Function block}
+    \label{fig:Chp6_PIDFunctionBlock}
+\end{figure}
+
+\subsection{Programs}
+The third type of POU in the standard—a program—is defined as "a logical assembly of all the programming language elements and constructs necessary for the intended signal processing required for the control of a machine or process by a PLC system.". A program consists of addresses, variables, constants, functions, FBs, and control structures combined in a logical way so that it constitutes a runnable code that solves a control problem. It is good practice to break up a program into multiple functions and function blocks to solve, and structure, a specific control problem   
+
+\begin{itemize}
+    \item A  program is bounded by \texttt{PROGRAM} and \texttt{END\_PROGRAM}.
+    \item A program is at a higher structural level than FBs.
+    \item A program can call other programs.
+\end{itemize}
+

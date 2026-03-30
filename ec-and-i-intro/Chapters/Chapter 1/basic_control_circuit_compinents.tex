@@ -1,0 +1,135 @@
+\subsubsection{Switches}
+There are 2 symbol standards according to International-Electrotechnical-Commission~(IEC) or Joint-Industrial-Council~(JIC) symbols. The are NO green switches, NC red switches, emergency switches (spring lock switch that is NC), 2 and 3 way selector switches (for the 3 way selector switches only 2 circuit diagram may be illustrated, with the final/ in-between circuit being "off"). 
+
+
+\subsubsection{Miniature circuit breaker (MCB)}
+Mechanical device that protects a devices from over current. Either short-circuit (when 2 active lines connect when they are not intended to connect) or overload (more current is supplied/demanded which can damage the instrumentation).
+
+The most common type of MCB are Type B, C and D. The full load current/ rated current is listed on the circuit breaker. Type D is very robust, used for motors. When starting devices the current deliver can be (for a split second) larger than the rated current. 
+
+\begin{table}[!htbp]
+    \centering
+    \caption{Type of of circuit breakers}
+    \begin{tabular}{lll}               \toprule
+     Type           & Tripping current                        & Operating time  \\ \hline
+     Type B         &  3 to 5 times the full load current     & 0.04 to 13 sec  \\ 
+     Type C         &  5 to 10 times the full load current    & 0.04 to 5 sec   \\ 
+     Type D         &  10 to 20 times the full load current   & 0.04 to 3 sec   \\ 
+     Type K         &  8 to 12 times the full load current    & <0.1 sec        \\ 
+     Type Z         &  2 to 3 times the full load current     & <0.1 sec        \\ \bottomrule
+    \end{tabular}
+    \label{tab:chp1_circuitbreakers}
+\end{table}
+
+
+
+\begin{table}[!htbp]
+    \centering
+    \caption{Circuit breaker uses}
+    \resizebox{\linewidth}{!}{
+    \begin{tabular}{lp{3cm}p{4.5cm}p{4.5cm}}  \toprule
+         MCB type   & Load type                                 & Example                               & Appliances                                \\ \hline
+         B          &  Small resistive circuits                 & Control circuits, domestic appliances & Control circuits, domestic lights, TV     \\
+         C          &  Small inductive and big resistive loads  & Small motors, industrial lighting, big domestic appliances& Oven, heaters, fans, factory lights\\
+         D          &  Big inductive loads                      & Industrial medium and big motors      & 5 kW motors and above                      \\ \bottomrule
+    \end{tabular}}
+    \label{tab:chp1_circuitbreakersuses}
+\end{table}
+
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.85\linewidth]{Figures/Chapter1/circuit_breaker_current_curve.png}
+    \caption{Time require to trip with current draw}
+    \label{fig:chp1_circuitbreakercurve}
+\end{figure}
+
+\subsubsection{Contactor}
+Electro mechanical device. It is operated remotely by an electrical (manually or automatically). When switching a contactor on, a coil is energised that then magnetically closes the 3 channels/ phases (to the motor) as well as an additional circuit contactor to indicate if it is working or not. 
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.95\linewidth]{Figures//Chapter1/contactor_principle.jpeg}
+    \caption{Contactor principle}
+    \label{fig:Chp1_contactorPrinciple}
+\end{figure}
+
+There are 3 contactor types. 
+
+\begin{table}[!htbp]
+    \centering
+    \caption{Different AC types}
+    \resizebox{\linewidth}{!}{
+    \begin{tabular}{ll} \toprule
+        AC Duty type & Description \\ \hline
+         AC-1   &  Resistive loads such as heaters\\
+         AC-2   &  Slip-ring motor starter. High torque applications\\
+         AC-3   &  Squirrel-cage motor starter, high inrush current. Most commonly used in industry\\  \bottomrule
+    \end{tabular}}
+    \label{tab:chp1_contactortypes}
+\end{table}
+
+Contactors have the following listed points:
+\begin{itemize}
+    \item Ie - Operation current. Current going through lines.
+    \item Ith - Max current.
+    \item Ui - Isolation voltage.
+    \item Ue - Operation voltage. Line to line voltage. Going above these values can result in further damage.
+    \item Uc - Control voltage (coil). Going above these values can result in further damage. 
+\end{itemize}
+
+\begin{table}[!htbp]
+    \centering
+    \caption{Contactor compared to breaker}
+    \begin{tabular}{p{6cm}p{6cm}} \toprule
+         Contactor  & MCB  \\ \hline
+         Controlled through electrical signals& Controlled through hand \\
+         Remote operation   &  Non-remote operation\\
+         Auto process       &  Manual process (isolation)\\
+         Wear out faster    &  Robust (though arcing can damage the breaker)\\
+         Non protective features, used for remote operation of circuits &  Offer safety features\\ \bottomrule
+    \end{tabular}
+    \label{tab:chp1_ContactorvsBreaker}
+\end{table}
+
+
+
+\subsubsection{Relays}
+Used for control and voltage conversion. Operated with a coil that closes NO switches and opens NC switches.
+
+\begin{table}[!htpb]
+    \centering
+    \caption{Relay compared to contactor}
+    \begin{tabular}{p{3cm}p{5cm}p{5cm}} \toprule
+       Feature          & Relay                             & Contactor  \\ \hline
+       Used for         &  Control and signal switching     & Power load switching \\
+       Current rating   &  Low (<20 A)                      & High (2 - 1000 A+)  \\
+       Size             &  Small                            & Large \\
+       Arcing protection&  Minimal                          & Robust (arc chutes)  \\
+       Typical contact  &  1 - 4 poles (SPDT,\textit{etc})  & 3 power + auxiliary  \\ 
+       Applications     &  Logic, lights, alarms            & Motors, HVAC, machinery  \\ \bottomrule
+    \end{tabular}
+    \label{tab:chp1_RelayvsContactor}
+\end{table}
+
+
+There are also overload relays (Thermal Overload Relay). Protect motors (heavy machinery) \textit{via} current draw that induces heat. Similar to breakers, excepts for it protects against increased current draw. Relays have 3 buttons/ interactions.  Test, stop and reset.
+
+\subsubsection{Timers}
+There are 
+\begin{itemize}
+    \item On-delay timer: Will switch current on after $n$ time and power off when supply is set off.
+    \item Off-delay timer: Timer will remain ON $n$ time after supply current is lost.
+    \item Cyclic timer: Timer will either cycle on/off with specific durations for each state OR be on for a set duration with current is supplied. This is subjective to equipment and manufacturer used.
+\end{itemize}
+
+
+\subsubsection{Latching circuit}
+When using a switch in parallel with the inductor/ coil to permanently switch something on. This can then be switched off by cutting the power supply to the circuit.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{Figures//Chapter1/relay_switch.png}
+    \caption{Direct online (DON) relay switch }
+    \label{fig:chp1_DONSwitch}
+\end{figure}

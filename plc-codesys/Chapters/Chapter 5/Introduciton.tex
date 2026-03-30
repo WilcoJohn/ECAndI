@@ -1,0 +1,35 @@
+\subsection{Introduction}
+
+There are various types of programming styles in PLCs:
+\begin{enumerate}
+    \item Structured Text (ST)
+    \item Function Block Diagram (FBD)
+    \item Ladder Diagram (LD)
+    \item Instruction List (IL)
+    \item Sequential Function Chart (SFC)
+\end{enumerate}
+
+
+The IEC help set a standard for PLC manufacturers to follow. This standard is not enforced but encouraged. As such the principles are shared, the same skills are transferable to different manufacturers.
+
+\begin{figure}[htbp!]
+    \centering
+    \includegraphics[width=0.95\linewidth]{Figures/Chapter 5/IEC 61131 - Program Structure.png}
+    \caption{Configuration elements and general program structure in IEC 61131‐3}
+    \label{fig:Chp6_ProgramStructure_IEC}
+\end{figure}
+
+\begin{itemize}
+    \item \textbf{Configuration:} Designation for a programmable control system and the interface thereof. It can also be defined as a communications interface with other configurations. It consists of global variables, directly addressed variables and IO.
+    \item \textbf{Resources:} May be representative of a processors (CPU) but also the application of the PLC. Each resource can then contain one or more programs/ instructions.
+    \item \textbf{Task:} A task can be used to control how the program within the resource is executed. Each resource can contain multiple tasks. Tasks have priorities with 2 ways in which an important task can be handled. Either a (low) priority task is executed, with the following task being executed. Or the the (low) priority task is stopped before starting to execute the high priority task.
+    \item \textbf{Variable: } Data objects of digital and measured quantities.
+    \item \textbf{Programs: } Program organisation unit (POU) can be described as an independent program unit. 
+\end{itemize}
+
+\begin{figure}[htbp!]
+    \centering
+    \hspace*{-4em}\includegraphics[width=0.85\linewidth]{Figures/Chapter 5/Exaple of PLC Configuration.png}
+    \caption{Example of configuration}
+    \label{fig:Chp6_ExampleConfiguration}
+\end{figure}

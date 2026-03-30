@@ -1,0 +1,19 @@
+
+
+\begin{figure}[htbp!]
+    \centering
+    \includegraphics[width=0.85\linewidth]{Figures/Chapter 7/MixingExample.png}
+    \caption{Mixing example}
+    \label{fig:Chp7_MixingExample}
+\end{figure}
+
+Assume that the tank is empty at the starting time. When the start button (Start) is operated, magnetic valve MV1 opens so that water flows into the tank. When the level in the tank reaches level transmitter LT2, the water supply is shut off and the motor for the conveyor belt starts at the same time that the agitator (stir) starts. When the level comes up to transmitter LT3, the motor will stop and the magnetic valve MV2 on the outlet is opened (the agitator will continue to run). When the level comes below LT2, the agitator is also stopped. The sequence can now be started anew by activating the start button.
+
+Use of edge detecting contacts in the program code is also significant for the duration of the state of the signal. Since the sequence in this example will start when the start button is activated, it is of no significance how long the operator holds the start button in.
+
+\begin{figure}[htbp!]
+    \centering
+    \includegraphics[width=0.85\linewidth]{Figures/Chapter 7/MixingExample_Solution.png}
+    \caption{Mixing example solution}
+    \label{fig:Chp7_MixingExampleSolution}
+\end{figure}

@@ -1,0 +1,24 @@
+Circuit breakers have trip curves associated of them to help determine the suitable circuit breaker. These curves have a slow thermal response and fast "magnetic response" illustrated in Figure~\ref{fig:Chp3_TripCurve}.   
+
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=0.5\linewidth]{Figures/Chapter3/Trip_Curve.png}
+    \caption{Trip curve different regions}
+    \label{fig:Chp3_TripCurve}
+\end{figure}
+
+\begin{itemize}
+    \item \textbf{OverCurrent}: Commonly known as short circuit and magnetic protection. Near instantaneous disconnection. Can be adjustable depending on device.
+    \item \textbf{Overload}: Commonly known as thermal protection. Depends on heat generated as current passes through. Can be adjustable depending on device.
+\end{itemize}
+
+
+When to use which protection device:
+
+\begin{itemize}
+    \item \textbf{Fuses}: Sensitive to rated current. Used to protect important infrastructure. Used to protect cables to protect from overheating.
+    \item \textbf{MCB}: Used for general power supply and robust machinery.
+    \item \textbf{Overcurrent/ overloard}: Used for motor protection.
+    \item \textbf{MCCB}: Adjustable power supply current. More robust version of MCB that can handle higher currents. Used in power supplies.
+\end{itemize}
+Fuses are sensitive to rated current. Fu

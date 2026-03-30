@@ -1,0 +1,94 @@
+\subsubsection{Troubleshooting electrical panels}
+\subsubsubsection{Power supply}
+Before setting up downstream input components, ensure voltage/ current supplied is the correct amount. There are 2 ways to doing this. There are 2 ways to do this. You can either do this through an electrical panel mounted multi-meter or you can use a designed/ set up multi-meter. 
+
+\subsubsubsection{Control circuit}
+After ensure power supply is as expected. If this is fine, using a multi-meter tool, test key points of interest where power or devices are not not working.
+
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=0.79\linewidth]{Figures//Chapter3/SimpleMotorControlCircuit.png}
+    \caption{Motor control circuit}
+    \label{fig:Chp3_MotorControlCircuit}
+\end{figure}
+
+\subsubsubsection{Motor driving}
+\begin{itemize}
+    \item Pressing he start button switches the motor on, but releasing the button switches the motor off. This is due to NO-contact wiring problem.
+    \item Motor unable to switch of : The contactor is likely permanently on. This is due to it having either melted or faulty wiring.
+    \item Thermal or mechanical overload for motor is constantly tripping. This is likely due to either: motor internal connection problem, the mechanical motor load/ friction is too high.
+    \item Motor rotating too slow: Ensure internal connections are in delta and not Y/ star connections.
+\end{itemize}
+
+For troubleshooting the forward/ backward drive:
+
+\begin{itemize}
+    \item Motor not changing directions: ensure contactors are wired correctly.
+    \item Pressing the FW and BW contactors at the same time results in a spark :  No protection for the bottoms at the same time. Ensure protection is wired correctly.
+\end{itemize}
+
+Start-delta troubleshooting
+\begin{itemize}
+    \item Motor is not jumping in the transition between star and delta : timer is elapsing too fast. A good starting time would be $\approx$ 20~sec to 40~sec.
+\end{itemize}
+
+\subsubsubsection{Panel earthing troubles}
+Always ensure earthing/PE (protected earth) is connected properly. If it is not connected general electric devices may not function properly.
+
+\subsubsubsection{Relays}
+\begin{itemize}
+    \item Relay coil not latching (no LED is on either) but receiving a signal: Ensure that the relay is connected to the coil. Measuring the the voltage difference between the ground wire and power wire over relay (it needs to be the same as the power supplied). If everything is properly fastened and connected (ground and power supply) then the coil has likely melted.
+    \item Exciting the relay but coil isn't latching: Ensure required voltage and current supplied is enough. Check if damaged electronic device is causing power issues.
+    \item Relay coil is latching but not conducting: Ensure you have connected the NC and NO properly. Ensure nothing has melted.
+\end{itemize}
+
+
+\subsubsubsection{MCB, MCCB and cable troubleshooting}
+For breakers:
+\begin{itemize}
+    \item Circuit breaker tripping after delayed time:  Could be the MCB is too small. Circuit breaker may be right, however, faulty wiring downstream may draw too much power.
+    \item For MCCB breaker the ensure values are correctly set up to prevent pre-mature tripping.
+\end{itemize}
+
+For cables overheating: cable incorrect sizing, over current draw due to downstream (motor) components draws too much current.
+
+\subsubsubsection{Digital sensors}
+For proximity switches
+\begin{itemize}
+    \item Ensure sensors are in working order (not filthy and properly wired).
+    \item Receiving cyclical and oscillating signals. This could be interference from the environment. Solution would be to filter the the signal (with a a timer for example) to get rid of random jumps. This is not an ideal solution. Ensure sensors are connected correctly such as PNP or NPN.
+\end{itemize}
+
+For limit switches:
+\begin{itemize}
+    \item Latching when signal is not triggered Probably faulty wiring or something stuck in sensor.
+\end{itemize}
+
+
+\subsubsubsection{Analogue sensors}
+General sensor problems:
+\begin{itemize}
+    \item Either faulty wiring or sensor can give bad signals:
+    \item A faulty reading may be due to faulty sensor calibration.
+\end{itemize}
+
+\subsubsubsection{Digital IO}
+\begin{itemize}
+    \item Signals are reverse: You can either reverse the signal in the PLC itself, or reverse the wires (which can be a bit more difficult).
+    \item Ensure proper IO are assigned to the correct variables in the PLC.
+    \item Ensure signals are being received in the wire before connecting to PLC. 
+    \item Check that input on PLC is functional. It may have been burnt.
+    \item Ensure that all the necessary PLC pins are connected and powered.
+    \item Ensure proper coding procedure in PLC.
+\end{itemize}
+
+
+\subsubsubsection{Analogue IO}
+\begin{itemize}
+    \item Ensure proper analogue IO pins is assigned to correct signal \textit{ie} 4-20~mA signal is assigned to proper input port (\textit{ie} not 0 to 10~V input port). 
+    \item Pins is reading random values: ensure pins is not damaged or experiencing noise.
+    \item Values coming in is incorrect: Analogue input may need an offset to take in account input signal offset.
+    \item Ensure sampling rate for analogue input is correct.
+    \item 
+    \item 
+\end{itemize}

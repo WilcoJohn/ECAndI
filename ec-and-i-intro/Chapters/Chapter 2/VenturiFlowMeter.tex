@@ -1,0 +1,64 @@
+\subsubsubsection{Principle}
+Based on the Bernoulli effect. It measures the pressure difference by reducing the total cross sectional area in which the fluid flows which in turn generates a pressure difference
+
+\begin{equation}
+    Q = CA_2\frac{\sqrt{2g\Delta h(sg-1)}}{\sqrt{1-\beta^4}}
+\end{equation}.
+
+\begin{itemize}
+    \item Q : Volumetric flow - $\frac{m^3}{sec}$
+    \item C : Dimensionless coefficient - \_\
+    \item h : Head differential pressure (TBD at pipe set up)
+    \item A$_1$ : Cross sectional area of inlet section - m$^2$
+    \item A$_2$ : Cross sectional area of outlet/ throat section - m$^2$
+    \item g : Downstream pressure - Pa
+    \item $\beta$ : Diameter ration of inlet and outlet flow $\frac{D_{inlet}}{D_{outlet}}$. 
+    \item sg : Specific gravity of fluid - \_
+\end{itemize}
+
+
+\begin{table}[!h]
+\centering
+\caption{Venturi flow meter}
+\resizebox{\linewidth}{!}{
+\begin{tabular}{p{4.5cm}p{6cm}p{6cm}} \toprule
+\textbf{Application} & \textbf{Advantages} & \textbf{Disadvantages} \\ \hline 
+Water   treatment plant. & Suitable for liquid, gas and   steam flow & Large in size. Not compactly   designed \\
+Slurry   fluids in mining & Accuracy $\pm$ of actual flow   rate (TBD by manufacturer) & Initial upfront costs are   expensive \\
+Chemical   plants & Wide range of sizes available & Maintenance is laborious \\
+Petroleum   industry (oil, gas and refineries) & Can be installed horizontally,   vertically or inclined. & Requires long placement length.   The tube needs to in an isolated place devoid of noise and interruptions \\
+LNG   Train & Can be used for wide range of flows and operating conditions &  \\
+Steam   applications & 90$\sim$\% of pressure drop can be   recovered &  \\
+Compressing   stations & Less chance of sediment blockage & \\ \bottomrule
+\end{tabular}}
+\end{table}
+
+\subsubsubsection{Components}
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=1\linewidth]{Figures//Chapter2/VenturiMeter_Components.png}
+    \caption{Venturi meter components}
+    \label{fig:Chp2_VenturiMeterCompnonents}
+\end{figure}
+
+
+\subsubsubsection{Installation}
+It is important to note that at least 2 transmitter signals are needed to estimate the required flow. The venturi flow meter will need to be a distance away from flow interruptions. The estimated distance before/ after flow restrictions can be found in \texttt{ISO\_5167\_2\_2003\_Orifice-plates.pdf} document. Leakages can result in increased difficulties with regards to measurement with venturi flow meters. The orientation and location of the transmitters 
+
+\begin{itemize}
+    \item Liquid : 4 to 5 o clock OR 7 to 8 o clock orientation.
+    \item Wet gas : 10 to 2 o clock orientation.
+    \item Dry gas : 9 to 3 o clock orientation.
+    \item Steam : Horisontal taps ( 9 or 3 o clock) orientation.
+\end{itemize}
+
+\subsubsubsection{Recommended suppliers}
+\textbf{Suppliers in South Africa}
+
+\begin{itemize}
+    \item WIKA South Africa. 
+    \item KROHNE (Pty) Ltd – Midrand. 
+    \item Karma instrumentation control : General purpose instruments. Good for petrochemical and pharmaceutical industries.
+    \item Action Instruments (via AISA). 
+    \item GenFlo : Venturi jet pumps. Used in mining applications and slurry. Design for high wear environments.
+\end{itemize}

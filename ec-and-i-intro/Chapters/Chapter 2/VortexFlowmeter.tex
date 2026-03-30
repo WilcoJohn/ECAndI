@@ -1,0 +1,99 @@
+\subsubsubsection{Principle}
+A vortex flow meter consists of meter body, sensors and transmitter. As a fluid flow through a pipe, it generate vortices. The cortices are then use to generate mechanical agitation that can then be used to corrolate flow inside a pipe.
+\begin{equation}
+    f = \frac{St \times \bar{v}}{c \times D}
+\end{equation}
+
+\begin{equation}
+    f = \frac{f \times D}{k}
+\end{equation}
+
+\begin{itemize}
+    \item f : Vortex frequencies - Hz
+    \item St : Strouhals number - $\_$
+    \item $\bar{v}$ : Fluid velocity = m $\cdot s^{-1}$
+    \item D : Inner diameter of the pipe - m
+    \item c : Constant ratio $\frac{d}{D}$ - \_
+    \item d : Face width of the shedder bar - m
+    \item k : k-factor, which is a ration of the pulses transmitted to the unit volume
+\end{itemize}
+
+\begin{figure}[!h]
+    \centering
+    \begin{subfigure}{0.45\linewidth}
+        \centering
+        \includegraphics[height=5.5cm]{Figures//Chapter2/Flowmeter_Body.png}
+        \caption{Vortex flow meter body}
+        \label{fig:Chp2_VortexFlowmeter_Body}
+    \end{subfigure}%
+    \hspace{0.5cm}
+    \begin{subfigure}{0.5\linewidth}
+        \centering
+        \includegraphics[height=4cm]{Figures//Chapter2/VortexFlowmeter_OperatingRange.png}
+        \caption{Operating range}
+        \label{fig:Chp2_VortexFlowmeter_Operatingrange}
+    \end{subfigure}
+        
+    \caption{Magnetic flow meter}
+    \label{fig:Chp2_VortexFlowmeter}
+\end{figure}
+
+
+\begin{table}[!h]
+\centering
+\caption{Vortex flow summary}
+\resizebox{\linewidth}{!}{
+\begin{tabular}{p{7cm}p{7cm}p{7cm}} \toprule
+\textbf{Application}                                                                                           & \textbf{Advantages}                                         & \textbf{Disadvantages}                                                                                 \\ \hline 
+General   fluids. Works specifically well with low viscosity fluids that have medium to high speeds   & Can be used for liquids, gases   and steam         & Not suitable to low flow rates                                                                \\
+Used for   steam measurement                                                                          & Low cost of installation and   maintenance         & Minimum length of straigh pipe   is required upstream and downstream of the vortex flow meter \\
+Can be   used to measure flow of fluid with suspensions in the liquid                                 & Low wear compared to turbine   flow meters         & Not suitable to pulsating flow                                                                \\
+General   fluid application in the chemical or pharmaceutical industry                                & Can resist process condition   changes             &                                                                                               \\
+Used for steam, compressed air, natural and process gases and clean liquids.                          & Stable long term accuracy and   repeatability      &                                                                                               \\
+                                                                                                      & Low pressure loss                                  &                                                                                               \\
+                                                                                                      & Applicable to wide range of   process temperatures &            \\ \bottomrule                                                                                  
+\end{tabular}}
+\end{table}
+
+\subsubsubsection{Components}
+The Vortex flow meter is commonly installed with a flanged set up.  When selecting a vortex flow meter check the pressure and temperature (P-T) rating.
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=1\linewidth]{Figures/Chapter2/VortexFlowmeter_Components.png}
+    \caption{Vortex flow meter components}
+    \label{fig:Chp2_VortexFlowmeterComponentss}
+\end{figure}
+
+
+\subsubsubsection{installation}
+The vortex flow meter needs to a specific distance from flow/ pressure reducers and changers before and after it. A general distance guide is shown in Figure~\ref{fig:Chp2_VortexFlowmeterInstallation}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{Figures/Chapter2/vortexFlowmeter_installation.png}
+    \caption{Vortex flow meter installation guide}
+    \label{fig:Chp2_VortexFlowmeterInstallation}
+\end{figure}
+
+\subsubsubsection{Recommended suppliers}
+\textbf{Top international suppliers:}
+\begin{itemize}
+    \item Yokogawa: DY + YEWFLO series. Has built in pressure and temperature compensation options. Best for Steam, liquids and gases.
+    \item Edress + Hauser: Proline prowirl series. Has HART communication and custody transfer options. Good for steam (wet/ dry), compressed air, water and gas.
+    \item Emerson (Rosemont): Rosemont 8800 Series. Good for high accuracy measurement.
+    \item Siemens : SITRANS FX series. Good for steam, compressed air, process gases. Is a compact transmitter and diagnostic function.
+    \item KROHNE : OPTISWIRL (4200) series. Has integrated pressure and temperature sensors. Good for saturated. overheated steam, natural gas and industrial gases. 
+    \item ABB : VortexMaster series. Has HART, Profibus + Modbus comms support. Best for utility air lines. 
+    \item Fox Thermal : Product paired with thermal mass flow for hybridd gas metering. Used in environmental gas flow.
+\end{itemize}
+
+
+\textbf{South African suppliers:}
+\begin{itemize}
+    \item Actum group ( distributor of siemens, Khrone, E+H)
+    \item Emersons 
+    \item Yokogawa
+    \item Flowmetrix (local manufacturer of flow meters)
+    \item Allpronix (local distributor for Yokogawa, ABB)
+    \item Instrotech / Comtest / Measuretech  (distributes for  E+H, Siemens, and smaller OEMs).
+\end{itemize}

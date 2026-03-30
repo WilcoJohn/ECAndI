@@ -1,0 +1,459 @@
+\subsubsection{Basic concepts}
+One goal of the IEC standard is to allow for multiple coding languages to call and interface with one another.
+
+\subsubsubsection{Identifiers}
+Programs have unique requirements and requirements with regards to variables names. Keywords, such as AND, OR, \textit{etc} are not permitted variable name identifiers. The general gist for variable identifiers are:
+\begin{itemize}
+    \item Variable names are independant of characters case. Thus, the variable name sensor, sensor, and sEnSoR is the same identifier.
+    \item Variable name do not contain spaces. 
+    \item Variables either start with letter or "\_",
+    \item Variables may not end with an underscore of have 2 sequential underscores.
+    \item Numerals are permintted, but not as the first identifiers.
+\end{itemize}
+
+\begin{table}[htbp!]
+    \caption{Examples of variables names}
+    \centering
+    \begin{tabular}{|c|ll|} \toprule
+       Permitted names      &   \multicolumn{2}{|c|}{Not permitted names}\\ \bottomrule
+        AbCDe               &   A$\_$B$\_\_$C       &(two adjacent $\_$)\\
+        ABCdE               &   1$\_$A$\_$B         &(numeral first)    \\
+        AB$\_$CDE           &   A$\_$B  CD          &(space)            \\
+        A$\_$2$\_$3         &   AbCDe$\_$           &(ends with $\_$)   \\ \bottomrule
+    \end{tabular}
+    \label{tab:Chp5_VariableNameExamples}
+\end{table}
+
+\subsubsubsection{Keywords}
+Keywords serve a function used for coding evaluations. Only uppercase characters are used for keywords. Some example keywords are:
+\begin{itemize}
+    \item   \texttt{TRUE, FALSE}
+    \item   \texttt{IF…THEN…ELSIF…ELSE…END\_IF}
+    \item   \texttt{AND, OR, NOT, MOD, XOR}
+    \item   \texttt{FUNCTION…END\_FUNCTION}
+    \item   \texttt{VAR…END\_VAR}
+\end{itemize}
+
+There are many more keywords and identifiers dependant on manufacturer and the (internal) functions they implement.
+
+\subsubsubsection{Comments}
+Comments are used to document and explain a programs code, flow and purpose.
+
+\begin{itemize}
+
+    \item Comments should be enclosed by (* and *), that is, parentheses and asterisks, both before and after the comment itself:\newline (* \textit{This is a lengthy comment, long enough that it may well extend over more than one line of written code }*).
+
+    \item  Comments may be placed anywhere at all in the code, but not in the middle of a variable name or the like.
+
+    \item Use of nested comments is permitted as long as (* and *) come in pairs, as in this example:\newline(* \textit{This} (* \textit{is} *) \textit{legal} *) but\newline(* \textit{this} (*\textit{ is illegal} *).
+
+    \item A comment may contain all characters.
+
+    \item The standard also defines the alternative character combinations /* and */\footnote{This is not supported in CodeSys}.
+
+    \item A one‐line comment can be indicated following the character combination // as here\footnote{This is not supported in CodeSys versions earlier than CodeSys v2.3.x.}:\newline\textit{//This is a comment on a single line.}
+\end{itemize}
+
+\subsubsubsection{Pragma's and literals}
+A pragma instruction can be used to affect the properties of one or more variables with respect to compilation or precompilation processes. Pragmas are executed/ implemented at compile time. The only requirement for pragmas is that it be enclosed in curly brackets of the type {}, both of which are on the same line. Examples:
+\begin{verbatim}
+{hello world}
+{version 2.5}
+{by Dan Lufkin}
+\end{verbatim}
+
+CODESYS (v3.5) defines several sets of instructions for pragmas, among others:
+
+\begin{itemize}
+    \item Access instructions for providing reading and writing access to variables in connection with communication with other hardware or software. Possible values are “read,” “readwrite,” and “none.”
+
+    \item Messaging instructions for sending information to the messaging window during compilation. Possible message types are text, info, warning, and error.
+\end{itemize}
+
+\subsubsubsection{Literal}
+In the context of programming a literal means "nameless constant". IEC 61131‐3 requires 3 types of literals.
+
+\begin{itemize}
+    \item Numerical literals: Numerical values of the integer and floating‐point types
+    \item Text strings: Sequences of characters
+    \item Time literals: Values such as duration, time of day, or date
+\end{itemize}
+
+
+
+
+\subsubsection{Data types}
+\subsubsubsection{Literals}
+There are many variable types. Local and global. There are numerical types such as INT, UINT, DINT. There are floating point data types such as REAL. There are also types for time management such as TIME. The declaration of a variable, together with its properties (as a data type), is done in a separate declaration field within the individual POU.
+
+\begin{table}[htbp!]
+    \centering
+    \caption{Integers and floating‐point numbers}
+    \includegraphics[width=\linewidth]{Figures/Chapter 5/Numerical Data Types.png}
+    \label{tab:Chp5_NumericalDataTypes}
+\end{table}
+
+\begin{table}[htbp!]
+    \centering
+    \caption{Bit‐string data types}
+    \includegraphics[width=\linewidth]{Figures/Chapter 5/BitString Data.png}
+    \label{tab:Chp5_BitStringData}
+\end{table}
+
+\subsubsubsection{Data types for time and duration}
+The standard defines some distinct data types that are not ordinary data types in the basic programming languages. These data types are especially designed for control of time and duration.
+
+\begin{table}[htbp!]
+    \centering
+    \caption{Time and duration}
+    \includegraphics[width=\linewidth]{Figures/Chapter 5/Time and duration.png}
+    \label{tab:Chp5_Time&Duration}
+\end{table}
+
+The similar data types DATE, TOD, and DT are used for many different purposes. It may be to activate and terminate actions according to time of day or to particular dates. This is useful for programming building automation such as air‐conditioning and lighting. Another example of use of these data types is for reporting purposes.
+
+Time data types can have time literals;
+\begin{itemize}
+    \item \textbf{d} for days
+    \item \textbf{h} for hours
+    \item \textbf{m} for minutes
+    \item \textbf{s} for seconds
+    \item \textbf{ms} for milliseconds
+\end{itemize}
+
+Example of times units
+\begin{itemize}
+    \item T\#25s
+    \item T\#‐25m (negative time)
+    \item T\#12.4ms
+    \item T\#12h23m42s
+    \item t\#12h\_23m\_42s\_67ms
+    \item TIME\#45m
+    \item time\#4m\_20s
+\end{itemize}
+
+Note that it is possible, if the manufacturer so permits, that the most significant part of the time literal can include overflow. For instance, a time can be entered as T\#29h25m. This would be the equivalent of T\#1d\_5h\_25m.
+
+Furthermore there are other real-time literal such as DATE, TOD and DT which follow a particular format.
+\begin{itemize}
+    \item \textbf{DATE or D:} \#Year~-~Month~no.~-~Day~no.
+    \item \textbf{TIME\_OF\_DAY or TOD:} $\#$Hour~:~Minutes~-~Seconds
+    \item \textbf{DATE\_AND\_TIME or DT:} $\#$DATE-literal~-~TOD-literal
+\end{itemize}
+
+Examples\footnote{Note that hours, minutes, and seconds are separated by a colon, while year, month, and day are separated by a \textit{hyphen}.}:
+
+\begin{itemize}
+    \item DATE\#2007‐05‐31
+    \item D\#1968‐11‐25
+    \item time\_of\_day\#08:45:00
+    \item TOD\#17:30:45
+    \item DATE\_AND\_TIME\#1814‐05‐17‐13:45:00
+    \item dt\#2007‐08‐01‐12:30:00
+\end{itemize}
+
+\subsubsubsection{Text strings}
+Text strings are represented by the keywords CHAR, WCHAR, STRING, and WSTRING\footnote{WSTRING is supported in CODESYS version 3.5 but not in version 2.3. CHAR and WCHAR are not implemented in any version of CODESYS.}. The \textbf{\textit{W}} prefix of the data type changes the way in which the variable is interpreted and stored. CHAR and STRING are text in ASCII format, while WCHAR and WSTRING are text in Unicode format. Unicode allows for the depiction of symbols not native or linked to English, and in turn languages that are not English. Unicode characters are 2~Bytes long while ASCII is 1~Byte long.
+
+There are also generic data character: 
+
+\begin{table}[htbp!]
+    \centering
+    \caption{Formatting coder for printout and display}
+    \includegraphics[width=\linewidth]{Figures/Chapter 5/Formatting Coder - Text.png}
+    \label{tab:Chp5_PrintoutFormatting}
+\end{table}
+
+
+
+\subsubsection{User-defined data types}
+The purpose of user‐defined data types is to be able to obtain a more structured code, particularly in those cases where it is natural to group several I/Os of various data types by defining a new class of I/O composed of elementary data types as members.Derived data types are defined by means of the keywords TYPE and END\_TYPE.The defined types will be accessible to the entire project (globally). Examples of data types are depicated in Table~\ref{tab:Chp5_SelfDefinedTypes}\footnote{These values are defined in TYPE...END\_TYPE pre-amble decelerations.}\footnote{The format depicted in the table is done in CodeSys.}.
+
+\begin{table}[htbp!]
+    \centering
+    \caption{Self defined data types}%
+    \begin{tabular}{ll} \toprule
+         Type                   &  Example                          \\ \hline 
+         Value limitation       &  \texttt{HoleNumber : INT(-800..200);}     \\
+         Enumeration            &  \texttt{Color : (Green, Yellow, Red);}    \\
+                                &  \texttt{Card : (Jack := 11, Queen := 12, King := 13, Ace := 14);} \\  \bottomrule
+    \end{tabular}
+    \label{tab:Chp5_SelfDefinedTypes}
+\end{table}
+
+Enumerated data types are compatible with the use of integers. This implies that instead of operating with the values directly, one can use numbers to identify them. In the example above, the value “Green” is automatically assigned the value 0, since nothing else is specified, and “Yellow” takes the integer 1 and “Red” takes the integer 2. This means that it is possible to use variables with an enumerated data type in control structure that loop. If desired, other numerical values can be assigned to the enumerated values.
+
+
+\subsubsubsection{Arrays}
+data type. It is possible to define one‐, two‐, and three‐dimensional arrays. The standard
+suggests the following syntax\footnote{CODESYS does not permit definition of several data types in a block. Each individual type that is defined must be enclosed by TYPE ... END\_TYPE.}. The only requirement placed upon the lower and upper boundaries is that they are integers that lie within the value range of DINT. Arrays are defined using: 
+
+\begin{verbatim}
+TYPE 
+   Tab_1dim : ARRAY [lower..upper] OF DATATYPE;
+   Tab_2dim : ARRAY [lower..upper, lower..upper, ] OF DATATYPE;
+   Tab_3dim : ARRAY [lower..upper, lower..upper, lower..upper] OF DATATYPE; 
+END_TYPE
+\end{verbatim}
+
+\subsubsubsection{Data structures}
+Data strucutres are pre-defined user types that that comprised of multiple different data types as subelements.Structured data types are declared within the keywords TYPE, STRUCT and END\_STRUCT, END\_TYPE with the following syntax.
+
+\begin{verbatim}
+TYPE Name_of_datatype:
+    STRUCT
+        <Declaration of datatype 1>;
+        <Declaration of datatype 2>;
+        …
+        <Declaration of datatype n>
+    END_STRUCT
+END_TYPE
+\end{verbatim}
+
+Examples
+\begin{nosplitpar}
+\begin{verbatim}
+TYPE ANALOG_SIGNAL:
+    STRUCT
+        Raw_value : WORD;
+        Scaled_value : REAL;
+        Min_raw : INT (‐32767..0);
+        Max_raw : UINT (0..32768);
+    END_STRUCT
+END_TYPE
+\end{verbatim}
+\end{nosplitpar}
+
+\vspace{3em}
+and 
+\vspace{3em}
+
+\begin{nosplitpar}
+\begin{verbatim}
+TYPE
+    Camera : (OK, LabelError, Leakage); (* Enumerated datatype *)
+END_TYPE
+
+...
+
+TYPE Productdata :              (* Structured datatype *)
+    STRUCT
+        PictureResult : Camera; (*Sub‐element*)
+        Weight : REAL;          (* ‐‐‐‐‐‐“‐‐‐‐‐‐ *)
+        ID : UINT (0..10000);   (* ‐‐‐‐‐‐“‐‐‐‐‐‐ *)
+    END_STRUCT
+END_TYPE
+\end{verbatim}
+\end{nosplitpar}
+
+\subsubsection{Variables}
+\subsubsubsection{Local variables}
+Variables are declared in the following standard. There are different types of variables such as local, global, input variables and output variables. Local variables are declared using VAR keyword. Declaration is terminated by closing the group name with END\_VAR.
+\begin{verbatim}
+VAR                                 (*Variable TYPE declared*)
+   Variable_1  : INT := 70;         (*VariableName : DataType := InitialisedValue*)
+   Variable_2 : REAL;               (*VariableName : DataType := InitialisedValue*)
+   ....
+   Var_3, Var_4, Var_5 : INT;       (*Can declare multiple variables in single line*)
+   ....
+   Var_6 : INT(-800..200);          (*Can limit variable range*)
+   Var_7 : INT(0..1000);
+END_VAR
+\end{verbatim}
+
+Example for local variable declaration
+
+\begin{nosplitpar}
+\begin{verbatim}
+VAR
+  Start : BOOL := TRUE;
+  Alarm : BOOL;
+  MV : REAL := 48.5;
+  Temp_ref : INT := 70;
+  Denomination : STRING := ‘Degrees’;
+  Light : Color := Yellow;
+  Time1 : TOD;
+  Time2 : TIME := time#70m_30s;
+  Date1 : DATE := DATE#2007‐06‐18;
+END_VAR
+\end{verbatim}
+\end{nosplitpar}
+
+\subsubsubsection{Constant variables}
+You can also declare constant similar to variables, except with the use of VAR CONSTANT in at the beginning.
+
+\begin{nosplitpar}
+\begin{verbatim}
+VAR CONSTANT
+    Setpoint : INT := 75;
+    TimeConstant : TIME := T#0h1m30s;
+    ConversionConstant : REAL := 273.15;
+END_VAR
+\end{verbatim}
+\end{nosplitpar}
+
+\subsubsubsection{Global variables variables}
+
+Global variables are not declared within a POU as local variables are, but rather are declared
+at a higher configuration level. The format for declaration is like that for local variables, it is
+only that another group type is used:
+
+\begin{nosplitpar}
+\begin{verbatim}
+VAR_GLOBAL 
+    ItemCount : UINT;
+    AlarmLight : BOOL;
+END_VAR.
+\end{verbatim}
+\end{nosplitpar}
+
+These two global variables are now declared, but they cannot be used without further programming. In order to have access to a global variable from a POU, the standard says that the POU where the variable will be used must contain a form of declaration for the same global variable. This is done by using the group type VAR\_EXTERNAL:
+
+\begin{nosplitpar}
+\begin{verbatim}
+VAR_EXTERNAL 
+    ItemCount : UINT;
+    AlarmLight : BOOL;
+END_VAR.
+\end{verbatim}
+\end{nosplitpar}
+
+
+\subsubsubsection{Retain variables}
+RETAIN is a useful value as it stored the value of the variables indefinitely.
+
+\begin{nosplitpar}
+\begin{verbatim}
+VAR RETAIN 
+    PowerCalc   :   REAL := 9.807; 
+    ErrorCalc   :   REAL := 1.23;
+    IsBad       :   BOOL := FALSE;
+END_VAR.
+\end{verbatim}
+\end{nosplitpar}
+
+\subsubsubsection{Input and output variables}
+This has nothing to do with a PLC’s physical inputs and outputs, but rather with the variables that are used for reading or transmission of parameters to and from a POU. There are 3 types \texttt{VAR\_INPUT}, \texttt{VAR\_OUTPUT}, and \texttt{VAR\_IN\_OUT}. \texttt{VAR\_INPUT} requires the caller to input variables into the POU. \texttt{VAR\_OUTPUT} will be the resulting variables. \texttt{VAR\_IN\_OUT} works the same as references in the C++.
+
+\begin{nosplitpar}
+\begin{verbatim}
+FUNTIONBLOCK CTU
+    (* CV increases by 1 each time CU has a rising flank. *)
+    (* Q becomes TRUE when CV reaches the value of PV. *)
+
+VAR_INPUT
+    CU      : BOOL;         (* Count Up *)
+    RESET   : BOOL;         (* Sets counter value CV to 0 *)
+    FV      : WORD;         (* Desired quantity *)
+END_VAR
+
+VAR_OUTPUT
+    Q       : BOOL;         (* Output ready *)
+    CV      : WORD;         (* Current value *)
+END_VAR
+
+VAR                         (* Declares a local variable: *)
+    M       : BOOL;
+END_VAR
+:
+:   (* Program code for the function block *)
+:
+END_FUNCTION_BLOCK
+\end{verbatim}
+\end{nosplitpar}
+
+\begin{figure}[htbp!]
+    \centering
+    \includegraphics[width=0.7\linewidth]{Figures/Chapter 5/Custom_FunctionBlock.png}
+    \caption{Custom function block}
+    \label{fig:Chp5_CustomFunctionBlock}
+\end{figure}
+
+
+
+
+
+
+\subsubsubsection{Other variable types}
+There is both 
+
+\begin{itemize}
+  	\item \texttt{VAR\_TEMP}: Variables under this label will be (re-)initialised with each call to the POU. The variables are deleted when the POU finishes and are set up anew. This means that such variables cannot be used to determine a value between each call.
+	\item \texttt{VAR\_ACCESS}: This keyword is used only specifically, depending upon hardware. The purpose is to enable direct access to variables from other hardware. 
+\end{itemize}
+
+
+\subsubsection{Direct addressing}
+Variables and values can be address through direct addressing with regards to specific memory regions. This can take place in one of two ways: either by using addresses directly in the program or by assigning symbolic names to the addresses in the declaration field. In other words, conventional addressing is still possible.
+
+\subsubsubsection{Addressing structure}
+The data element structure is shown in Table~\ref{tab:Chpt5_DirectAdressingStrucutre}. All addresses start with a \%, followed by a \textit{location prefix} (a letter). The location prefix indicates whether the memory region is associated with inputs (I) and outputs (Q) or an internal memory (M). The next think that follows is a \textit{size prefix} that is indicated by X, B, W, D, or L for 1, 8, 16, 32, or 64 bits.
+
+\begin{table}[htbp!]
+    \centering
+    \caption{Addressing structure for direct representation of data elements}
+    \includegraphics[width=\linewidth]{Figures/Chapter 5/DirectAddressing Structure.png}
+    \label{tab:Chpt5_DirectAdressingStrucutre}
+\end{table}
+
+
+\begin{table}[htbp!]
+    \centering
+    \caption{Example of direct adressing}
+    \includegraphics[width=\linewidth]{Figures/Chapter 5/DirectAddressing Structurew Examples.png}
+    \includegraphics[width=\linewidth]{Figures/Chapter 5/DirectAddressing Structurew Examples 2.png}
+    \label{tab:Chpt5_DirectAdressingStrucutre_Example}
+\end{table}
+
+\subsubsubsection{Unspecified I/O‐addresses}
+Be careful when using memory addresses as this it can lead to memory overflow (one variable overflowing and writing to another variables address) leading to memory corruption or inaccessibility.
+
+Sometimes you will not know where a variable will need to be stored. To sidestep this problem, \texttt{VAR\_CONFIG} can be used along with \&\_* to define a variable at a specific point in time.
+
+
+\begin{nosplitpar}
+\begin{verbatim}
+PROGRAM Whichio
+VAR
+   Input  AT  %I*  : BOOL;
+   Output AT  %Q*  : WORD;
+END_VAR   
+ :
+ :   (* variable can be connfigured in another program *)
+ V
+VAR_CONFIG
+  Whichio.Input   AT  %IX2.3  :  BOOL;
+  Whichio.Output  AT  %QW3.1  :  WORD;
+END_VAR
+\end{verbatim}
+\end{nosplitpar}
+
+\subsubsection{Multielement variables}
+Examples of different ways in which arrays can be initialised
+\begin{nosplitpar}
+\begin{verbatim}
+TYPE
+    Two_dim : ARRAY [1..2, 1..5] OF INT := [10, 20, 30, 40, 6(50)];
+    Three_dim : ARRAY [0..3, 2..5, 1..4] OF REAL;
+END_TYPE
+:
+:
+VAR
+    Oddnum   : ARRAY[0..9] OF SINT := [1, 3, 5, 7, 11, 13, 17, 19, 23, 29];
+    Values   : ARRAY[1..3, 1..4] OF INT;
+    younamit : Two_dim;
+    sowhat   : Three_dim := [10(3.14)];
+    whoops   : ARRAY[1..2, 1..2, 1..2] OF BOOL := [0, 0, 1, 0, 1, 1, 0, 1];
+END_VAR
+
+\end{verbatim}
+\end{nosplitpar}
+
+Look in the Two\_dim type decleration where six elements in the data type Two\_dim are set equal to 50. Such a repetition factor can also be used to initiate more complex numerical sequences. For example, 3(2,5,7) is the same as 2, 5, 7, 2, 5, 7, 2, 5, 7.
+
+\begin{table}[htbp!]
+    \centering
+    \caption{Indexed array values}
+    \includegraphics[width=0.6\linewidth]{Figures/Chapter 5/ArrayIndexedValues.png}
+    \label{tab:Chp5_IndexArrVals}
+\end{table}

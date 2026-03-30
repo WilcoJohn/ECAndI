@@ -1,0 +1,129 @@
+\subsubsection{Motor full load current} \label{sec:CHp1_MotorSizing}
+
+To find the full load current,$I_{FL}$, of a motor we look at 
+
+\begin{itemize}
+    \item $I_{FL}$ = Maximum load a motor can draw during operation (TBD using eq.~\ref{eq:Chp1_full_load_current}= 10.59~A),
+    \item $kW$ = Rated motor power in kW (5.5~kW),
+    \item $V_L$ = Supply voltage in volts (380~V),
+    \item $\mu$ = Efficiency of the motor (85.7~\%),
+    \item $pf$ ($\cos{\phi}$) = Power factor of the motor (0.92)
+\end{itemize}
+
+and equation Equation~\ref{eq:Chp1_full_load_current}. The details of an example motor is listed in Figure~\ref{fig:Chp1_MotorNamePlate}. On the motor nameplate, if the current is listed on the motor nameplate it is likely the full load current. If it is not listed you will need to calculate it. 
+
+\begin{equation}
+    I_{FL} = \frac{kW * 1000}{V_L * \sqrt{3} * pf * \mu}
+    \label{eq:Chp1_full_load_current}
+\end{equation}
+
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=1\linewidth]{Figures//Chapter1/grundfos_motor.png}
+    \caption{Motor nameplate}
+    \label{fig:Chp1_MotorNamePlate}
+\end{figure}
+
+\subsubsection{MCB}
+The National Electrical Code (NEC), formally known as NFPA 70, lists electrical standards. In Article~430, Table~430.52 from the NEC standard a list of safety factors, depending on operating current/ conditions, is listed. The table is shown in 
+
+
+\begin{table}[!h]
+    \centering
+    \caption{MCB safety factor according to NEC Table~430.52}
+    \includegraphics[width=\linewidth]{Figures//Chapter1/Table_430_52_safetyfactor.png}
+    \label{tab:chp1_MCBSafetyFactors}
+\end{table}
+
+The rate current for a MCB,$I_{MCB}$ is estimated using the full current load, $I_{FL}$ with a safety factor (\textit{SF}).
+
+\begin{equation}
+    I_{MCB} = I_{FL} \times SF
+    \label{eq:Chp1_MCBCurrent}
+\end{equation}
+
+Continuing with the motor full load current example in example Chapter~\ref{sec:CHp1_MotorSizing} and a Squirrel Cafe Inverse Time Breaker ($SF$ = 2.5). Continue select an applicable breaker using $I_{MCB}$. A list of breaker sizes and selections is available from a store.
+
+\begin{align}
+    I_{MCB} = I_{FL} \times SF \\
+    I_{MCB} = 10.59~A \times 2.5 \\
+    I_{MCB} = 26.475~A \\
+\end{align}
+
+\subsubsection{Cable wire}
+According to Article~430.22 from NEC the cable size should be at least 125~\% of full load current, $I_{FL}$. The size is also dependant on material and temperature generated using it (copper or aluminum). Looking in Figure~\ref{fig:Chp1_NEC31016}, you can see the rated current listed in the middle of the table with an AWG designation to the left column. The AWG can be used with the conversion chart shown in Figure~\ref{fig:Chp1_AWG2mm2} to estimate the area of the metal wire. 
+
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=1.1\linewidth]{Figures/Chapter1/NEC_31016.png}
+    \caption{NEC~310.16}
+    \label{fig:Chp1_NEC31016}
+\end{figure}
+
+\begin{align}
+    I_{cable} = I_{FL} \times SF \\
+    I_{cable} = 10.59~A \times 1.25 \\
+    I_{cable} = 13.22~A \\
+\end{align}
+
+
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=1\linewidth]{Figures//Chapter1/AWG_to_mm2.png}
+    \caption{AWG to mm2 conversion}
+    \label{fig:Chp1_AWG2mm2}
+\end{figure}
+
+Differing principles are used when using a start-Delta starter for a motor. According to Article~430.22 from NEC a safety factor of 125~\% must be of the maximum current load needs to be used. These wires can also be separated according to single phase wires.
+
+
+\subsubsection{Thermal overload rely (OL)}
+This is done by multiply the full load current with a service factor (SF). Service factors are often listed on the motor nameplate (Figure~\ref{fig:Chp1_MotorServiceFactor}). If the service factor is not listed (Figure~\ref{fig:Chp1_MotorNamePlate}) a minimum that can be assumed is 115~\%. The $I_{OL}$ current, coupled with the raised/ ambient temperature to select a contactor/ relay. The current will then be used to select a relay's available from a manufacturer. 
+
+
+\begin{align}
+    I_{OL} = I_{FL} \times service \ factor \\
+    I_{OL} = 10.59~A \times 1.15 \\
+    I_{OL} = 12.18~A \\
+\end{align}
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=1\linewidth]{Figures//Chapter1/MotorNamePlate_ServiceFactor.png}
+    \caption{Motor nameplate with service factor}
+    \label{fig:Chp1_MotorServiceFactor}
+\end{figure}
+
+Sizing the thermal overload relay in the industry also follows certain guidelines. There are 2 scenarios where the thermal relay will be implemented, before and after the phase split (motor). In order to size the OL on the phase side you need to divide the $\frac{115~\%}{\sqrt{3}} = 66~\%$  to estimate the current in the active phases. Then, using a size and standards list from OEM/ supplier, you can then select the correct overload relay.
+
+\begin{align}
+    I_{phase, OL} = I_{FL} \times 66~\% \\
+    I_{OL} = 7~A\\
+\end{align}
+
+
+\subsubsection{Contactor}
+Contactors are not listed in NEC. Contactors can be treated as cable. A safety factor of 125~\% can be assumed. This can the be used for contactor selection from manufacturer. Remember to select correct contactors listed in Table~\ref{tab:chp1_contactortypes}. Remember to add control coil voltage and current when estimating or listing the contactor.
+
+\begin{align}
+    I_{Contactor} = I_{FL} \times SF \\
+    I_{Contactor} = 10.59~A \times 1.25 \\
+    I_{Contactor} = 13.22~A \\
+\end{align}
+
+
+\subsubsection{Cheat sheet}%
+Always check that operating conditions (ambient temperature conditions, \textit{etc}).%
+\begin{table}[!htb]
+    \centering
+    \caption{Sizing cheat sheet}
+    \begin{tabular}{lp{4.5cm}p{6cm}} \toprule
+         \textbf{Device }        & \textbf{DOL starter SF}              &\textbf{Star-Delta starter SF}\\     \hline
+          MCB                    & \RecoMaxMin{150~\%}{250~\%}{125~\%}  &\RecoMaxMin{150~\%}{250~\%}{125~\%}    \\ \\
+
+          Contactor              & \RecoMaxMin{125~\%}{No max}{125~\%}  &\RecoMaxMin{72~\%}{72~\%}{41~\%}       \\ \\
+          Thermal overload relay & \RecoMaxMin{115~\%}{115~\%}{80~\%}   & Recommended - Line - 115~\% (Max) \newline Recommended - Phase - 66~\% (Max) \\ \\
+           Cable                 & \RecoMaxMin{125~\%}{No max}{125~\%}  & Recommended - Line - 125~\% (Min) \newline Recommended - Phase - 72~\% (Min) \newline  Recommended - Star - 72~\% (Min 41~\%) \\ \bottomrule
+    \end{tabular}
+    \label{tab:Chp1_SizingCheatSheet}
+\end{table}

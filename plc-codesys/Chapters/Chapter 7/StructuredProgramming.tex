@@ -1,0 +1,55 @@
+Since LD is language that has been used the longest, and due to its structure, it is primarily used for controlling sequential systems. It can be used with, and combined, with other programming languages such as sequential function charts (SFC), FBD and ST.
+
+The challenge of sequential controls do not scale properly as the complexity of the system increases. Multiple conditions occurring at the same time can trigger a sequential system to follow an unintended path, resulting in the wrong outcome. To side step such outcomes, it is important to track in what phase or sequence a program is. Tracking the phase of the program is not as imperative when using SFC.
+
+The method used by tracking is by using boolean variables (flags) or memories (bistable flip-flop) of the type RS for each state of the program. When the state of a program/ control system changes from one to another (when specific conditions are satisfied), the previous state is reset and the current one starts being executed. 
+
+It is advisable to design a flow chart, with relevant states, when designing and implementing code. Such a chart, for mixing a tank, is illustrated in Figure~\ref{fig:Chp7_FlowChartMixingTank}. Looking at the flow chart different states can be estimated\footnote{The word “states” is actually somewhat misleading. In process engineering, a state is a phase in the sequence such as “Fill,” “Stir,” “Warm,” and so on. In developing controls, it is often insufficient to define states only on the basis of the main phases in the sequence. It is often more practical to introduce more states in order to simplify the work of the program code.}
+
+\begin{figure}[htbp!]
+    \centering
+    \includegraphics[width=0.85\linewidth]{Figures/Chapter 7/FlowChartMixing_CodeFriendly.png}
+    \caption{Program‐friendly flowchart for the mixing process}
+    \label{fig:Chp7_FlowChartMixingTank}
+\end{figure}
+
+
+\begin{figure}[htbp!]
+    \centering
+    \begin{subfigure}{\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{Figures/Chapter 7/Sequential_State_Control.png}
+        \caption{State control and reset}
+        \label{fig:Chp7_SequentialState_StateControl}
+    \end{subfigure}
+    % \begin{subfigure}{\linewidth}
+    %     \centering
+    %     \includegraphics[width=\linewidth]{Figures/Chapter 7/Sequential_State_Execution.png}
+    %     \caption{State execution}
+    %     \label{fig:Chp7_SequentialState_FunctionExecution}
+    % \end{subfigure}
+
+    
+    \caption{LD designed for state control}
+    \label{fig:Chp7_SequentialState_1}
+\end{figure}
+
+\begin{figure}[htbp!]
+    \centering
+    \ContinuedFloat
+    % \begin{subfigure}{\linewidth}
+    %     \centering
+    %     \includegraphics[width=\linewidth]{Figures/Chapter 7/Sequential_State_Control.png}
+    %     \caption{State control and reset}
+    %     \label{fig:Chp7_SequentialState_StateControl}
+    % \end{subfigure}
+    \begin{subfigure}{\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{Figures/Chapter 7/Sequential_State_Execution.png}
+        \caption{State execution}
+        \label{fig:Chp7_SequentialState_FunctionExecution}
+    \end{subfigure}
+    
+    \caption{LD designed for state control (continued)}
+    \label{fig:Chp7_SequentialState_2}
+\end{figure}

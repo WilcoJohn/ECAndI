@@ -1,0 +1,145 @@
+\subsubsubsection*{Assigning variables using '\texttt{:=}'}
+\begin{verbatim}
+PROGRAM Assignment
+VAR
+    Var1, Var2      : REAL;
+    Var3            : BOOL;
+    Values          : ARRAY[1..32] OF DWORD;
+    AWord           : WORD;
+    Answer          : UINT;
+END_VAR
+
+Var1    := Var2 := 0.0;
+Var3    := Var2 <= Var3;
+AWord.15:= TRUE;       (* Bit nr. 15 in AWord is set TRUE *)
+%MW122  := %MW8;
+Var3    := %IX2.2;
+%MD5    := Verdier[9];
+Answer  := 44;
+
+END_PROGRAM
+\end{verbatim}
+
+
+\subsubsubsection*{Calling function blocks}
+All FBs have one or more input and output variables. As soon as an instance is declared in a POU, the instance of the input and output variables of the block is also automatically declared. The block is now accessible for use in the code field in the POU \footnote{It is also possible to define a function block globally so that the FB instance can be used in multiple POU.}. Use of the instance takes place via calls. In ST, a call is made by giving the name of the
+instance together with arguments (input values).
+\begin{verbatim}
+My_instance(IN1:=$IX1.4, IN2=T#30S);    // Instancing a function
+Output1 := My_instance.Q1;              // Getting the output of 
+                                        // that function
+    
+My_instance(IN1:=$IX1.4, IN2=T#30S, Q=>%QX2.2); // Assigning output 
+                                                // of function using '=>' 
+\end{verbatim}
+No values are returned from calls of FB instances as they are with calls of functions. Instead, the results of the execution of the instance are stored in its output variable. These variables can be reference in an object/ \texttt{struct} way.
+
+\subsubsubsection*{Flank detection}
+ST does not contain rising edge detection. Thus, \texttt{R\_TRIG} \& \texttt{F\_TRIG} will be used. Same principles apply to set-reset function blocks.
+
+\begin{verbatim}
+VAR
+    RE1 : R_TRIG;
+    Memory : RS;
+END_VAR
+...
+Memory(Set:=Start, Reset1:=Stop, Q1=>Motor);
+REE(MOTOR)
+\end{verbatim}
+
+As mentioned, no value is returned from such a call, as would be the case with calling functions. Instead, the result of the run is stored in the output variable of the instance. This block has only one output variable, Q1. If you have not transferred the state to the output in the call, you can refer to this in another place in the code with the syntax Name\_of\_instance. Q1, like \texttt{Motor~:=~Memory.Q}.
+
+\subsubsubsection*{If statements}
+Strucure of an if statement.
+\begin{verbatim}
+IF condition1 THEN   (* If the condition is true, the instructions *)
+    instruction;    (* between THEN and END_IF are executed *)
+    ...
+    ...
+ELSEIF condition2 THEN
+    ...
+    ...
+ELSE
+    ...
+    ...
+END_IF              (* An IF statement always closes with END_IF; *)
+\end{verbatim}
+
+\subsubsubsection*{Case statements}%
+Test variables can be enumerated data types.
+\begin{nosplitpar}
+\begin{verbatim}
+CASE Condition OF
+    value1:         Instructions1;
+    value2:         Instructions2;
+    value3:         Instructions3;
+    :
+    :
+    valueN:         InstructionsN;
+ELSE
+    Instructions to default to.
+END_CASE
+\end{verbatim}
+\end{nosplitpar}
+~
+\\ \\
+Example if case statement.
+\begin{nosplitpar}
+\begin{verbatim}
+CASE %MW1 OF
+    1:         %QX2.0 := TRUE;
+    2:         %QX2.1 := TRUE;
+    3..5:      %QX2.2 := TRUE;
+    7:  IF B>0 THEN Results := %MW5;
+        ELSE Results := %MW4;
+        END_IF;
+ELSE
+    %QX2.0 := FALSE;
+END_CASE
+\end{verbatim}
+\end{nosplitpar}
+
+
+
+\subsubsubsection*{\texttt{FOR} loops}
+\begin{verbatim}
+FOR index := begin_val TO end_val BY interval DO
+    ...
+END_FOR
+\end{verbatim}
+
+
+
+\subsubsubsection*{\texttt{WHILE} loops}
+\begin{verbatim}
+WHILE condition DO
+    Instruction;
+END_WHILE
+\end{verbatim}
+\begin{verbatim}
+k:=1;
+WHILE ((Area[k]<1000) AND (k<200)) DO
+    Area[k] := 3.14*radius[k]*radius[k] + 2*3.14*radius[k]*height;
+    k := k + 1;
+END_WHILE
+\end{verbatim}
+
+\subsubsubsection*{\texttt{REPEAT}...\texttt{END\_REPEAT}}
+\begin{nosplitpar}
+\begin{verbatim}
+REPEAT
+    instructions;
+UNTIL condition;
+END_REPEAT;
+...
+...
+REPEAT
+    Values[x] := New_value;
+    x := x + 1;
+UNTIL New_value > 1000;
+END_REPEAT;
+\end{verbatim}
+\end{nosplitpar}
+
+\subsubsubsection*{\texttt{EXIT} instruction}
+Serves same function as \texttt{BREAK} in coding, allowin got exit loops and for statements.

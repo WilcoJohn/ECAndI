@@ -1,0 +1,104 @@
+
+A program written in LD will be executed rung by rung from top to bottom.
+Each individual rung in the code is also evaluated from top to bottom, row by row, and in
+each row from left to right (see Figure 9.16). In accordance with these rules, the PLC will:
+
+\begin{itemize}
+    \item Evaluate the logical state of each contact in accordance with the instantaneous values of variables or states to the inputs for the I/O modules.
+    \item Update the Boolean objects associated with the coils.
+    \item Go to another rung in the same program (jump or return).
+\end{itemize}
+
+\begin{figure}[htbp!]
+    \centering
+    \includegraphics[width=0.85\linewidth]{Figures/Chapter 7/RungOrder_Execution.png}
+    \caption{Evaluation order of a run}
+    \label{fig:Chp7_RungOrderExecution}
+\end{figure}
+
+\subsubsection{One output: several conditions}
+The problem with the rungs shown in Figure~\ref{fig:Chp7_LDORConnection_Incorrect} is that it references the same address as an output on 2 separate coils. Splitting the conditions for control of the state of an output or variable in this way is a programming technique that should never be used, even if the program behaves as desired! What problems that can arise are not always easy to determine because it depends upon the logical expressions and the states of the variables that appear in the expression.
+
+\begin{figure}[htbp!]
+    \centering
+    \begin{subfigure}{\linewidth}
+        \includegraphics[width = \linewidth]{Figures/Chapter 7/IncorrectORLD.png}
+        \caption{Incorrect}
+        \label{fig:Chp7_LDORConnection_Incorrect}
+    \end{subfigure}
+    \begin{subfigure}{\linewidth}
+        \includegraphics[width = \linewidth]{Figures/Chapter 7/CorrectORLD.png}
+        \caption{Correct}
+        \label{fig:Chp7_LDORConnection_Correct}
+    \end{subfigure}
+    \caption{OR coupling of a ladder diagram}
+    \label{fig:Chp7_LDORConnection}
+\end{figure}
+
+This is a result of the way the PLC scans (executes) the program: from left to right and from top to bottom. Furthermore, the physical outputs will not be updated until the entire program code has been executed.
+
+\begin{enumerate}
+\begin{nosplitpar}
+    \item   We turn on switch 1 so that address \%IX1.1 gets the state TRUE.\\
+            When the program is executed, the network is analyzed as follows:
+    \begin{itemize}
+        \item \%IX1.1 is TRUE therefore \%QX2.0 becomes TRUE.
+        \item \%IX1.2 is FALSE therefore \%QX2.0 will be set FALSE.
+    \end{itemize}
+    In other words: When the PLC updates the outputs, the output will remain low, even though the desired function was that the output should be set high when one or both of the inputs is high.
+\end{nosplitpar}
+
+\begin{nosplitpar}
+    \item Now we turn on switch 2 so that address \%I1.2 becomes TRUE. Then the following occurs:
+    \begin{itemize}
+        \item \%I1.1 is FALSE therefore \%Q2.0 becomes FALSE.
+        \item \%I1.2 is TRUE therefore \%Q2.0 will be set TRUE.
+    \end{itemize}
+\end{nosplitpar}
+\end{enumerate}
+
+\subsubsection{Importance of order of execution}
+A PLC operates with respect to its basic working rules: Read input data, perform program code, and update outputs. We can hope that then we will see the difference between the values and states of the PLC’s physical inputs and outputs and the contents of the addresses or variables that are associated with those same inputs and outputs. This is an extremely important point that many (including instructors and teachers) can struggle to understand.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.85\linewidth]{Figures/Chapter 7/OrderExecution.png}
+    \caption{Order of execution matters}
+    \label{fig:Chp7_OrderExecutionExample}
+\end{figure}
+
+
+\begin{enumerate}
+\begin{nosplitpar}
+    \item What do you think will happen to the lights when switch 1 is turned on and switch 2 is off?
+    \begin{itemize}
+        \item Switch 2 is turned off. Variable SW2 will then have the state FALSE. So, there is no condition satisfied for the state of variable L1 to become TRUE.
+        \item Switch 1 is turned on. Therefore, the state of variable SW2 is changed to TRUE (because of rung number two).
+        \item Since the state of SW2 now is TRUE, the state of L2 will also become TRUE.
+    \end{itemize}
+    \textit{Therefore, Light no. 2 will light but not Light no. 1.}
+\end{nosplitpar}
+
+    \item 
+    \begin{itemize}
+    \item Switch 2 is turned on, and the variable SW2 will have the state TRUE. Therefore, the condition for setting variable L1 to TRUE is satisfied.
+    \item Switch 1 is turned off so that the state of the variable SW2 is changed to FALSE and the state of L2 will be set to FALSE.
+    
+    \end{itemize}
+    \textit{Therefore, Light no. 1 will light but not Light no. 2.}
+\end{enumerate}
+
+\subsubsection{Labels and jumps}
+\textit{Labels} an be used to identify rungs in the code. This is used when you need to jump from one rung to another. A jump can be conditional and unconditional\footnote{If you cannot enter comments in CODESYS, you can activate this feature on the menu under “Tools→Options→FBD, LD, and IL editor}.
+
+In unconditional jumps, the jump is directly connected to the rail on the left side, possibly to a contact where you write \texttt{TRUE} instead of the variable name. In conditional hops, you program a condition as an argument. This condition can be a Boolean variable or a combination of Boolean variables and comparisons.
+
+\begin{figure}[htbp!]
+    \centering
+    \includegraphics[width=0.85\linewidth]{Figures/Chapter 7/CommentingAndJumps.png}
+    \caption{Example of commenting, labels and jumps}
+    \label{fig:Chp7_Commenting&Jumps}
+\end{figure}
+
+\subsubsection{Standard functions in LD}
+\texttt{EN} and \texttt{ENO} stands for "enable" and  "enable output". When \texttt{EN} is \texttt{TRUE} the function is executed. These values are used when arithmetic functions, or more complex coded functions, are performed in LD.

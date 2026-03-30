@@ -1,0 +1,26 @@
+There exist multitudes of analogue sensors to measure all conceivable physical quantities. In the typical process industry, the most common quantities are temperature, pressure, flow, and level, but sensors for measuring things like humidity, oxygen, pH, distance/position, RPM, CO$_2$, etc. are also off‐the‐shelf merchandise. The sensors respond with different signals.
+
+\subsubsection{Standard signal format}
+There are many examples of equipment that are connected to various bus systems suing protocols. They communicate using PROFIBUS, AS-i bus, CANbus, Modbus, \textit{etc}. It is still the most common practice to adapt the signals to the following standard:
+\begin{itemize}
+    \item 4 to 20 mA.
+    \item 0 to 20 mA.
+    \item 1 to 5 V.
+    \item 0 to  5 V.
+    \item 0 to 10 V.
+\end{itemize}
+
+The standard formats listed can also be collected in fewer categories because 0–20~mA corresponds to 0–5~V and 4–20~mA corresponds to 1–5~V, respectively. This conversion is obtained by sending current signals through a resistance of 250~$\Omega$.
+
+\subsubsection{4 to 20 mA standard}
+4 to 20 mA is the most common type of interfacing signal due to:
+\begin{itemize}
+    \item Current signals are less susceptible to a noise compared to analogue signals. Voltage signal ar susciptible to electromagnetic noise which can result in added potential to the signal. 
+    \item Current can travel over longer (cable) distances without loss of data/ signal strength.
+    \item Lower limit of 4~mA is better to use for troubleshooting compared to 0~mA.
+\end{itemize}
+
+\subsubsection{Other properties of sensors}
+It is possible to distinguish between different types of errors in a sensor.\textit{Dynamic errors} can be explained as the response time of a sensor coupled with the time it takes for the signal to stabilise at a given output. Slow response times can result in reduced control of a systems. \textit{Static errors} is a stationary error which is a departure from the expected value after a sensor has stabilized. Reasons for static errors are: calibration error, poor resolution, hysteresis and dead zone (often a result of where), improper application, \textit{a}.
+
+It can often be difficult to determine whether a signal is outputting an erroneous signal. Sometimes it is necessary to compare the measurement with another reliable measurement. Many sensors are equipped with adjustment screws to calibrate the sensor (transmitter). These screws can reduce or remove static error. Calibration should be done at fixed intervals, for instance, once per year answering

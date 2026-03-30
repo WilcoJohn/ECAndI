@@ -1,0 +1,64 @@
+FBD shares similar principles to LD with respect to symbols, signal flow, order of execution and code structuring.
+
+LD code is bounded by a power rail on both sides, where the rail on the left has the state TRUE. Such contacts are not used in FBD, and neither are rails. Variables are used directly as input arguments to the functions and FBs.
+
+\begin{figure}[htbp!]
+    \centering
+    \includegraphics[width=0.95\linewidth]{Figures/Chapter 8/FBD_Concepts.png}
+    \caption{Function block (FB) concepts}
+    \label{fig:Chp8_FBConcepts}
+\end{figure}
+
+For the function, displayed in Figure~\ref{fig:Chp8_FBConcepts}:
+\begin{itemize}
+    \item EN : Enable and is an input that activates or deactivates the processing of a block.
+    \item ENO: Enable output or Error. Depends on manufacturer implementation.
+    \item Link: Connecting line that connects functions and function blocks. Note that the standard does not allow pairing of outputs from FBs. If such connections are needed, they must take place via graphic functions such as AND or OR.
+\end{itemize}
+
+When referencing recursive functions, execution order and loops can be useful. The order of function execution dependant on manufacturer and function block operations. Eplicit and implicit function loops are shown in Figure~\ref{fig:Chp8_RecursionLoops}
+
+\begin{figure}[htbp!]
+    \centering
+    \begin{subfigure}{\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{Figures/Chapter 8/FBDExplicitRecursion.png}
+    \caption{Explicit}
+    \label{fig:Chp8_RecursionLoops_Explicit}
+    \end{subfigure}
+    \begin{subfigure}{\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{Figures/Chapter 8/FBDImplicitRecursion.png}
+    \caption{Implicit}
+    \label{fig:Chp8_RecursionLoops_Implicit}
+    \end{subfigure}
+    
+    \caption{Function block recursion}
+    \label{fig:Chp8_RecursionLoops}
+\end{figure}
+
+Functions can also jump to (arbitrary) locations as is needed. An example is shown in Figure~\ref{fig:Chp8_Jump&Return}. In the following figure, if \texttt{VarA} or \texttt{VarB} is enabled, \texttt{VarC} and FILL is enabled, jumping to \texttt{Network3} and skipping 2. If the \texttt{RETURN} statement is fulfilled the POU will stop execution and start from the beginning again. If the return statement is not added, the program will continue with subsequent network executions.
+
+\begin{figure}[htbp!]
+    \centering
+    \includegraphics[width=0.85\linewidth]{Figures/Chapter 8/Jump&Return.png}
+    \caption{FBD \texttt{jump} and \texttt{returns}}
+    \label{fig:Chp8_Jump&Return}
+\end{figure}
+
+A lot of the same principles that apply to LD also apply to FBD. An example being sequential programming shown in Figure~\ref{fig:Chp8_FBDSequentialProgramming} for a washing operation.
+
+\begin{figure}[htbp!]
+    \centering
+    \includegraphics[width=0.85\linewidth]{Figures/Chapter 8/FBD_SequentialProgramming.png}
+    \caption{FBD sequential programming}
+    \label{fig:Chp8_FBDSequentialProgramming}
+\end{figure}
+
+\begin{figure}[htbp!]
+    \ContinuedFloat
+    \centering
+    \includegraphics[width=0.85\linewidth]{Figures//Chapter 8/FBD_SequentialProgramming2.png}
+    \caption{FBD sequential programming (continued)}
+    \label{fig:Chp8_FBDSequentialProgramming2}
+\end{figure}

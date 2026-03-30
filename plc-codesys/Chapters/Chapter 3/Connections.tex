@@ -1,0 +1,81 @@
+There are many types of analogue IO modules. The cheapest modules can be connected to the standard signals of 4–20 mA/1–5 V and 0–10 V. The are also modules for direct (specific) connection of instruments, such as PT100.
+
+\subsubsection{About noise, loss, and cabling}
+Noise is a common problem for any signal. Two main types of noise are radio‐frequency noise and electromagnetic interference (EMI). The result of the noise can sometimes be negligible, but if it is not negligible it can have sever consequences for operation of a facility. Signal with low ranges/ signal strength are the most susceptible to noise. The greater length of he cables the more noise gets captured (noise $\propto$ area).
+
+Electro magnetic compatibility is associated with EMI. EMC is the ability of a piece of equipment to perform it function in an electromagnetic
+environment with experience electromagnetic disturbances. This can be approximated as the EMC:
+
+\begin{itemize}
+    \item Does not interfere with other components.
+    \item Does not interfere with itself.
+    \item Is not susceptible to interference from the environment/ other components.
+\end{itemize}
+
+Thus, important concepts to pay attention to is:
+
+\begin{itemize}
+    \item Type of cable: Shielded twisted‐pair cable is used to reduce experienced noise. The conductor resistance may also be signifiant.
+    \item Cable shielding and grounding: Twisted pair cables need to be shielded from noise.
+    \item Placement: Cables can interfere with one another. Discrete IO cables (especially from relay output) should be placed as far away from the analogue signals as possible. The same is true for power supply cabling. 
+\end{itemize}
+
+\subsubsection{Connecting sensors}
+When suitable cables are used for sensors and IO the instruments can be a considerable distance from the IO-panel. Some modules are adapted to one or more standard electrical measurement ranges, with other being configured to individual inputs. This allows the IO modules to perform specific computations (such as cold-point compensation\footnote{The temperature inside the module is reasonably constant and is used as a reference temperature
+for the unit.}). You may need to insert a shunt resistor if the current needs to be at a specific output.
+
+Occasionally the signal of one sensors may be needed at several places. If the sensors puts out a voltage signal then the terminals need to be connected in parallel. If the sensors gives a current the inputs need to be connected in series. You must check that the transmitter will be able to maintain the signal as the resistances increases or decreases a with the additional inputs. Furthermore, the maximum possible length of the transmitter will be reduced with the additional loads. Sometimes, IO would periodically send current pulse just to keep the sensors warm for operation.
+
+Some IOs modules are able to convert measurement signals to an electrical signal. These modules are expensive, but save cost as a transmitter is not required. Sensors can be connected in series, provided the electrical supply is current. This will require additional complexities in protocols and more. 
+
+Thermocouples such as type B, J, K, \textit{etc} provides output signals in the form of voltage that is dependant on measured temperature.
+
+\subsubsection{Analogue input modules}
+The most important aspects to consider when selecting modules are:
+\begin{itemize}
+    \item Electrical (an physical) measurements. 
+    \item Requirement for accuracy.
+    \item Number input signals.
+    \item Requirement for speed (updating speed of the module).
+    \item How signals are physically connected to the module.
+    \item Requirement for use in an explosive environment.
+\end{itemize}
+
+Other criteria that can come into question are:
+
+\begin{itemize}
+    \item \textit{Tolerance (physical)}: How much physical abuse the equipment can handle.
+    \item \textit{Linearity}: Is the response signal $\propto$ linear to the measured signal.
+    \item \textit{Calibration/ adjustment}: Can you add a bias/ adjustment based on the input requirements.
+    \item \textit{Filtering possibilities}
+\end{itemize}
+
+\subsubsubsection{Measurement ranges and digitisation : Resolution}
+Conversion of analogue to digital occurs in the input block’s own built‐in A/D converter. The format of the digital signal (binary, BCD, HEX, \textit{etc}) is dependant on the module, settings and brand. The signals may be sampled at 16-bit resolution, but this sample may not be as high. As the (mV or mA) analogue value is converter into an integer, reducing the overall resolution (this may not be the case in the modern world with advanced computers). The whole (integer) numbers are converted to the corresponding analogue signal.
+
+For instance, an analogue signal connected to PLC of the Omron C200H will be represented as a binary number corresponding to values between 0 and 4000. In the TSX series from Telemecanique, an analogue signal will be converted to a decimal value between 0 and 10 000 by default.
+
+
+\subsubsubsection{Important properties and parameters}
+\begin{itemize}
+    \item Update time: For AI it may be important to know the tie it takes for a value to be measured, and become available to the user program. This is dependant on the%
+    \begin{enumerate}[label=\roman*)]
+        \item response time of signal (temperature sensors are slow and the PLC can be used as a PID controller, making it more slow).
+        \item The update time of the analogue input.
+        \item Cycle time for the user program (scan time).
+    \end{enumerate}
+    
+    \item Linearisation: The analogue response signals are not always linear relative to the measured property.
+    
+    \item Overshoot: All input modules should be able to measure overshoot. Overshoot is generality monitored by setting a flag with the channel request.
+    
+    \item Alignment: Signals can be adjusted by adding a bias (constant \textit{+} or\textit{-}) to the signal. This bias is likely due to set up/ circumstance. 
+    
+    \item Calibration: Can the modules be calibrated. 
+    
+    \item Filters: All modules re equipped with low pass filters, as noise is more present at high frequencies. The cut-off frequency for the filter can be adjusted.
+\end{itemize}
+
+\subsubsection{Analogue output modules and standard signal format}
+Many of the properties that apply to an analogue input modules also apply to an analogue output module. Typical equipment that can be controller through analogue signals are: valve positions, frequency-controlled pumps and motors, and controls (set points).The most common standards are 0–10 V, ±10 V, 4–20 mA, and 0–20 mA, but there are also modules that use other formats.
+

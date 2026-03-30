@@ -1,0 +1,48 @@
+Flow charts are used when sequential, and often repetitive, steps are required. Sometimes the same equipment is re-used  with different sequences, materials and steps.In some cases, the system that is to be controlled can be described with a set of unique and distinct states without there being any dominant sequential process in the system. In such cases, it may be more practical to use \textit{state diagrams}.
+
+State diagrams depict a \textit{finite-state machine} that transitions between states dependant on operating conditions, coded instructions and inputs. There are two variants of finite‐state machines: the \textit{Moore} model and the \textit{Mealy} model. In the \textit{Moore} actions that need to be taken are defined by the current machine state. In other words, changes
+of output signal are dependent only upon the state that is active at any given time. In the \textit{Mealy} model the output signals are directly dependent upon the input signals as well.
+
+\begin{figure}[htbp!]
+    \centering
+    \includegraphics[width=0.85\linewidth]{Figures/Chapter 4/Generic State Diagram.png}
+    \caption{Example of a generic state diagram}
+    \label{fig:Chp4_GenericSateDiagram}
+\end{figure}
+
+The state diagram is therefore used to illustrate states, to show how states follow one another, and to show which conditions must be satisfied in order for a system to go from one state to another. These conditions are called transitions.
+
+State diagrams can also consist of macro-states. These macro-states contain major operations that in turn are controlled by their own program units in the PLC. 
+
+Example of state diagram:
+
+\begin{itemize}
+    \item When the level rises above B2, one of the pumps will start and then stop again when the level drops below B1.
+    \item The pumps will start alternately so that P1 and P2 start one at a time. The changeover in which pump will start will not take place until the level has fallen below B1 and then has come up to B2 again.
+    \item If the level rises above B3, both pumps will run until the level is below B1 again.
+    \item If B3 is on for more than three minutes, a warning lamp will light.
+\end{itemize}
+
+
+\vspace{2em}%
+\begin{figure}[htbp!]
+    \centering
+    \begin{subfigure}{0.8\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{Figures/Chapter 4/Fluid Tank with Pumps.png}
+        \caption{Diagram}
+        \label{fig:Chp4_FluidTank_Diagram}
+    \end{subfigure}
+
+    \vspace{2em}
+
+    \begin{subfigure}{0.8\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{Figures/Chapter 4/Fluid Tank with Pumps - State Diagram.png}
+        \caption{State diagram\footnote{RE = Rising edge detection. This occurs when a variable change from 0 to 1.}\footnote{FE = Falling edge detection. This occurs when a variable change from 1 to 0.}}
+        \label{fig:Chp4_FluidTank_StateDiagram}
+    \end{subfigure}
+
+    \caption{Fluid tank example}
+    \label{fig:Chp4_FluidTank}
+\end{figure}

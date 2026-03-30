@@ -1,0 +1,46 @@
+An instance of the block must be declared in the declaration field in the POU if it is needed. It is not necessary to assign fixed connections to all inputs and outputs of the function block since the IOs can be addressed indirectly.
+
+\subsubsection{Creating FB}
+An example for setting up and using a FB is shown in Figure~\ref{fig:Chp7_SelfDevelopedFB_1}. Important things to note:
+
+\begin{itemize}
+    \item The two input variables of the type \texttt{TIME}, for Figure~\ref{fig:Chp7_SelfDevelopedFB_SetUp} are value initialised
+    \item The outputs and associated variables of \texttt{TON} can be accused as members \textit{ex} \texttt{Timer1.Q} for output.
+\end{itemize}
+
+The FB of Figure~\ref{fig:Chp7_SelfDevelopedFB_SetUp} can then be used in Figure~\ref{fig:Chp7_SelfDevelopedFB_Application}.Note the declaration of “Blinker.” As soon as you have programmed an FB, it will be available for use in another POU. You can, as with the function blocks of the standard, declare as many instances as you want of one and the same FB, as long as each instance has a unique name.Here,there is only one instance of our new FB “Pulse,” and it is called “Blinker.”
+
+\begin{figure}[htbp!]
+    \centering
+    \begin{subfigure}{\linewidth}
+    \centering
+        \includegraphics[width=0.85\linewidth]{Figures/Chapter 7/PulseFB.png}
+        \caption{}
+        \label{fig:Chp7_SelfDevelopedFB_SetUp}
+    \end{subfigure}
+    % \begin{subfigure}{\linewidth}
+    %     \includegraphics[width=0.85\linewidth]{Figures/Chapter 7/PulseFB.png}
+    %     \caption{}
+    %     \label{fig:Chp7_SelfDevelopedFB_Application}
+    % \end{subfigure}
+    \caption{Self developed FB}
+    \label{fig:Chp7_SelfDevelopedFB_1}
+\end{figure}
+
+\begin{figure}[htbp!]
+    \ContinuedFloat
+    \centering
+    % \begin{subfigure}{\linewidth}
+    %     \includegraphics[width=0.85\linewidth]{Figures/Chapter 7/PulseFB.png}
+    %     \caption{}
+    %     \label{fig:Chp7_SelfDevelopedFB_SetUp}
+    % \end{subfigure}
+    \begin{subfigure}{\linewidth}
+        \centering
+        \includegraphics[width=0.85\linewidth]{Figures/Chapter 7/PulseFB.png}
+        \caption{}
+        \label{fig:Chp7_SelfDevelopedFB_Application}
+    \end{subfigure}
+    \caption{Self developed FB (continued)}
+    \label{fig:Chp7_SelfDevelopedFB_2}
+\end{figure}

@@ -1,0 +1,29 @@
+
+The general steps for signal processing are shown in Figure~\ref{fig:Chp3_signal_processing}. The first step is input filtering to reduce noise the signal experienced and prepare the signal (\textit{via} frequency, amplitude shifting and such) for digital conversation. The second step is to converts the signal from Analogue-to-Digital (A/D). Third operation involves executing code and instruction on the PLC based on the information provided by the analogue signal. The last 2 stages are the reveres of the first two stages.
+
+Analogue signal can be read into the PLC using analogue input models. Such modules come in many variations but a;; have built in filters\footnote{No reference is given. Hopefully this is true. It should be noted that specific modules are specifically designed for \textit{ex} resistance-thermal-detectors (RTD), thermocouples and such. Thee specific modules have their requirements}.
+
+\begin{figure}[htbp!]
+    \centering
+    \includegraphics[width=\linewidth]{Figures/Chapter 3/AnalogueSignalProcessingPNG.PNG}
+    \caption{Typical operations in a signal‐processing system: digitizing, processing, and reconstruction}
+    \label{fig:Chp3_signal_processing}
+\end{figure}
+
+\subsubsection{Filtering}
+All measurement devices experience noise. Noise appears as high frequency oscillation around the signal. This noise can come from electrical instruments and variations in the environment (uninsulated power capes, magnets, \textit{etc}) or the system being measured (water level having ripples and splashes).
+
+As such all signal need to be filtered. This is done using a first-order and second-order filter passes. The filter passes reduces frequency's impact on the signal that are above a specific frequency threshold. 
+
+With regards to PLCs it is common that a filter function is built into the analogue input module in the form hardware or software.
+
+\subsubsection{A/D conversion}
+A/D converter are expensive. To reduce the cost A/D converters is shared between panels. It uses a multiplexer that routes one signal at a time to convert the signals It makes use of the following steps to convert an analogue signal.
+
+\begin{itemize}
+    \item Sampling: Samples data at fixed sampling periods (\textit{T}).
+    \item Sample and hold: A type of circuit used for quantifying and coding. This circuit maintains a constant amplitude or signal until the next sample arrives.
+    \item Quantifying: In controllers and PCs data is sent and stored using bits. Analogue signals are quantified into bits, with possible data and signal loss if the bit resolution is not enough\footnote{This document was written in 2013. With modern hardware most bit resolutions of the computer should be enough. The capable bit rate the sensor sends is another problem. There will likely be other problems than the direct accuracy of the quantification such as using the incorrect quantification method for a signal.}.  
+    \item Coding: The quantified signals are fed to the coding algorithm to update/ adust the required output values.
+\end{itemize}
+

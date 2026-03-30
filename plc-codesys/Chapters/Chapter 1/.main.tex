@@ -1,0 +1,46 @@
+\section{Context of PLCs}
+\subsection{Test problems}
+
+\QA{What type of control was replaced by the PLC?}{The original control was done using relay boards/ relay circuit. These relay control boards are still used for Heating-Ventilation-Air-Control (HVAC).}
+
+\QA{What advantages are achieved by the use of a PLC?}{\begin{itemize}
+    \item Cost effective.
+    \item Capable of withstanding harsh environment.
+    \item It is modular, and due to this it is axpandanable (depending on design factors and size of control boards).
+    \item Easy to program and reprogram.
+\end{itemize}~}
+
+\QA{Name some differences between a newer PLC and the PLC from the 1970s.}{PLC's of yester year had their own proprietary coding standard and software used to interface. The PLC's could not (directly) communciate with one another. Nowadays, PLCs follow the IEC 61131-3 standard and are more interoperable \footnote{This is up for debate depending on manufactures and their requirements.}}
+
+\QA{Most PLCs have a battery. Why do you think they have one?}{PLCs have a power supply as a replacable module. This allows the PLCs to ne used in otjer physcial locations. It also allows the PLCs to work with a (specific) required voltage. It also allows the PLC to function, for a short duration, after power loss allowing to a safe switch off proceduce to be followed.}
+
+\QA{What is a CPU?}{Central Processing Unit (CPU), responsible for executing coding and instruction on the PLC based on iinput and output conditions.}
+
+\QA{Select a random PLC from a randomly selected manufacturer and do an Internet search for the various modules for the PLC. Make a list of at least 15 different modules that can be installed in the rack for the selected PLC.}{At a later date.}
+
+\QA{Name some advantages and disadvantages of transistor outputs and relay outputs.}{Relay output advantages
+\begin{itemize}
+    \item[+] Can handle heavy current loads. 
+    \item[+] Can be connected to both DC and AC loads at different voltages. 
+    \item[+] Provides isolation between the PLCs and external circuits.
+    % \item[-] It is slower compared to transistor outputs.  
+\end{itemize}
+Transistor outputs:
+\begin{itemize}
+    \item[+] More cost effective compared to relay outputs. 
+    \item[+] It is faster compared to relay outputs.
+    \item[--] Cannot be connected to both DC and AC systems. Can only be used to switch DC systems.
+    \item[--] Cannot handle the wrong polarity in their system.
+    \item[--] Sensitive to overload.
+\end{itemize}~}\QA{What is the purpose of an optical coupler and what two basic components does it contain?}{It is used to (finely) tune the input (current/ voltage) to an IO card using a light source phototransistor. The changes in the environment changes the light emitted, which changes the resistance of the photo transistor, which changes the input to the IO card.}
+
+\QA{List the operations that a PLC performs during the course of a scan.}{\begin{enumerate}
+    \item Internal processing.
+    \item Reads inputs
+    \item Program executions.
+    \item Update outputs.
+\end{enumerate}~}
+
+\QA{What is the reason that a PLC checks the status of all inputs before each scan before the program code is executed and not during execution?}{All the states of the variables measured can change, at different times, during the operation of the control logic; thus invalidating the output by using measurement s at different times.}
+
+\QA{What are cyclic execution and freewheeling execution?}{Cycle execution: Program is executed repeatedly at a pre-determined time-cycle that has enough time to complete all the required operations of a PLC. Freewheeling execution is each process (internal processing, read input, update output, program execution) takes as long as it needs to do it part with varying time frames.}
